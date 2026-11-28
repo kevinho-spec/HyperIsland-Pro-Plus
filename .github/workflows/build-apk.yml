@@ -65,7 +65,7 @@ jobs:
             echo "HYPERISLAND_KEY_PASSWORD=$SECRET_KEY_PASS" >> "$GITHUB_ENV"
             echo "SIGNING_MODE=repository-secret" >> "$GITHUB_ENV"
           else
-            RAND_PASS="$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 32)"
+            RAND_PASS="$(openssl rand -hex 24)"
             echo "::add-mask::$RAND_PASS"
             keytool -genkeypair -noprompt \
               -storetype PKCS12 \
@@ -74,7 +74,7 @@ jobs:
               -keypass "$RAND_PASS" \
               -alias hyperisland-release \
               -keyalg RSA -keysize 4096 -validity 10000 \
-              -dname "CN=HyperIsland Pro+, OU=Android Native, O=HyperIsland, L=Panama City, C=PA"
+              -dname "CN=HyperIsland Pro Plus, OU=Android Native, O=HyperIsland, L=Panama City, C=PA"
             echo "HYPERISLAND_KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
             echo "HYPERISLAND_KEYSTORE_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
             echo "HYPERISLAND_KEY_ALIAS=hyperisland-release" >> "$GITHUB_ENV"
@@ -169,7 +169,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f releases/BUILD_VERIFICATION.txt
+          if [ -f releases/BUILD_VERIFICATION.txt ]; then
+            git add -f releases/BUILD_VERIFICATION.txt
+          fi
           if [ -f releases/HyperIsland-Pro-Plus-release.apk ]; then
             git add -f releases/HyperIsland-Pro-Plus-release.apk
           fi
