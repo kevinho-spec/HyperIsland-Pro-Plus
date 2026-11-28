@@ -1,0 +1,254 @@
+=== HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
+Date (UTC): 2026-11-28 22:01:16 UTC
+Commit: e689c7c5ab2c371b99c8398321e93a11993f8492
+Branch: arena/b56fe133-hyperisland-pro-plus
+Signing mode: ephemeral-private-rsa4096
+
+=== STEP: ./gradlew clean assembleDebug ===
+STATUS: SUCCESS
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugManifestForPackage
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903282506.json
+
+BUILD SUCCESSFUL in 1m 42s
+40 actionable tasks: 39 executed, 1 up-to-date
+
+=== STEP: ./gradlew testDebugUnitTest ===
+STATUS: SUCCESS
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903381519.json
+
+BUILD SUCCESSFUL in 14s
+26 actionable tasks: 5 executed, 1 from cache, 20 up-to-date
+
+=== STEP: ./gradlew lintDebug ===
+STATUS: SUCCESS
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues FROM-CACHE
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:extractProguardFiles
+> Task :app:generateDebugLintReportModel
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903395865.json
+
+BUILD SUCCESSFUL in 31s
+30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
+
+=== STEP: ./gradlew clean assembleRelease ===
+STATUS: SUCCESS
+> Task :app:processReleaseManifestForPackage
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:processReleaseResources
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:compileReleaseKotlin
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseJavaResource
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:minifyReleaseWithR8
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:optimizeReleaseResources
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903427450.json
+
+BUILD SUCCESSFUL in 1m 1s
+52 actionable tasks: 45 executed, 7 from cache
+
+=== APK FILE INFO ===
+-rw-r--r-- 1 runner runner 1.7M Nov 28 22:04 app/build/outputs/apk/release/app-release.apk
+Bytes: 1745029
+
+=== SHA-256 ===
+ce4cd1007ce93396719af0d36feb5d1d32f71ad8c639f51a04bf149670a27317  app/build/outputs/apk/release/app-release.apk
+
+=== aapt2 dump badging ===
+package: name='com.hyperisland.redminote13proplus' versionCode='4' versionName='3.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'31'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
+uses-permission: name='com.hyperisland.redminote13proplus.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'HyperIsland Pro+'
+application-label-af:'HyperIsland Pro+'
+application-label-am:'HyperIsland Pro+'
+application-label-ar:'HyperIsland Pro+'
+application-label-as:'HyperIsland Pro+'
+application-label-az:'HyperIsland Pro+'
+application-label-be:'HyperIsland Pro+'
+application-label-bg:'HyperIsland Pro+'
+application-label-bn:'HyperIsland Pro+'
+application-label-bs:'HyperIsland Pro+'
+application-label-ca:'HyperIsland Pro+'
+application-label-cs:'HyperIsland Pro+'
+application-label-da:'HyperIsland Pro+'
+application-label-de:'HyperIsland Pro+'
+application-label-el:'HyperIsland Pro+'
+application-label-en-AU:'HyperIsland Pro+'
+application-label-en-CA:'HyperIsland Pro+'
+application-label-en-GB:'HyperIsland Pro+'
+application-label-en-IN:'HyperIsland Pro+'
+application-label-en-XC:'HyperIsland Pro+'
+application-label-es:'HyperIsland Pro+'
+application-label-es-US:'HyperIsland Pro+'
+application-label-et:'HyperIsland Pro+'
+application-label-eu:'HyperIsland Pro+'
+application-label-fa:'HyperIsland Pro+'
+application-label-fi:'HyperIsland Pro+'
+application-label-fr:'HyperIsland Pro+'
+application-label-fr-CA:'HyperIsland Pro+'
+application-label-gl:'HyperIsland Pro+'
+application-label-gu:'HyperIsland Pro+'
+application-label-hi:'HyperIsland Pro+'
+application-label-hr:'HyperIsland Pro+'
+application-label-hu:'HyperIsland Pro+'
+application-label-hy:'HyperIsland Pro+'
+application-label-in:'HyperIsland Pro+'
+application-label-is:'HyperIsland Pro+'
+application-label-it:'HyperIsland Pro+'
+application-label-iw:'HyperIsland Pro+'
+application-label-ja:'HyperIsland Pro+'
+application-label-ka:'HyperIsland Pro+'
+
+=== apksigner verify --verbose --print-certs ===
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=HyperIsland Pro Plus, OU=Android Native, O=HyperIsland, L=Panama City, C=PA
+Signer #1 certificate SHA-256 digest: 65fc47ae86f09c0c7176ca2bd171f6d886ff775e4c1e8ea04acb102332f71d27
+Signer #1 certificate SHA-1 digest: 00839d035e578b115cbbea6fcf402d5a01e62eec
+Signer #1 certificate MD5 digest: ca7a0a0a6276f98b49b58922f3a4c95f
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: 198d427018a6559e8bf10a5a713e2230e779a76eb813f256eb8cf15bcfd8bd67
+Signer #1 public key SHA-1 digest: 08131306500074c3b2511eb730b8b5f9dabed218
+Signer #1 public key MD5 digest: d6a44addab25805af08eb5a1651b5872
+
+=== zipalign -c -v 4 ===
+ 1612208 META-INF/androidx/collection/collection/LICENSE.txt (OK - compressed)
+ 1615863 META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt (OK - compressed)
+ 1619512 META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt (OK - compressed)
+ 1623148 META-INF/kotlinx_coroutines_android.version (OK - compressed)
+ 1623226 META-INF/kotlinx_coroutines_core.version (OK - compressed)
+ 1623286 META-INF/services/f4.r (OK - compressed)
+ 1623345 META-INF/services/g4.a (OK - compressed)
+ 1623410 kotlin-tooling-metadata.json (OK - compressed)
+ 1623769 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)
+ 1624378 kotlin/collections/collections.kotlin_builtins (OK - compressed)
+ 1626291 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)
+ 1627447 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)
+ 1627633 kotlin/internal/internal.kotlin_builtins (OK - compressed)
+ 1628049 kotlin/kotlin.kotlin_builtins (OK - compressed)
+ 1633457 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)
+ 1634879 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)
+ 1636363 AndroidManifest.xml (OK - compressed)
+ 1638393 res/-N.xml (OK - compressed)
+ 1638817 res/4j.xml (OK - compressed)
+ 1639085 res/E4.xml (OK - compressed)
+ 1639367 res/Qr.xml (OK - compressed)
+ 1639877 res/Vy.xml (OK - compressed)
+ 1640238 res/av.xml (OK - compressed)
+ 1640524 resources.arsc (OK)
+Verification successful
+
+=== unzip -t ===
+    testing: kotlin/concurrent/atomics/atomics.kotlin_builtins   OK
+    testing: kotlin/coroutines/coroutines.kotlin_builtins   OK
+    testing: kotlin/internal/internal.kotlin_builtins   OK
+    testing: kotlin/kotlin.kotlin_builtins   OK
+    testing: kotlin/ranges/ranges.kotlin_builtins   OK
+    testing: kotlin/reflect/reflect.kotlin_builtins   OK
+    testing: AndroidManifest.xml      OK
+    testing: res/-N.xml               OK
+    testing: res/4j.xml               OK
+    testing: res/E4.xml               OK
+    testing: res/Qr.xml               OK
+    testing: res/Vy.xml               OK
+    testing: res/av.xml               OK
+    testing: resources.arsc           OK
+No errors detected in compressed data of app/build/outputs/apk/release/app-release.apk.
