@@ -1,0 +1,179 @@
+name: Build & Verify HyperIsland Pro+ APK
+
+on:
+  push:
+    branches: [main, master, "arena/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    name: Build, Lint, Test, Sign & Verify (API 36)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK Platform 36 & Build-Tools 36.0.0
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "BUILD_TOOLS=$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_ENV"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          set -o pipefail
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Prepare private release signing key (never committed)
+        id: signing
+        env:
+          SECRET_KEYSTORE_B64: ${{ secrets.HYPERISLAND_KEYSTORE_BASE64 }}
+          SECRET_STORE_PASS: ${{ secrets.HYPERISLAND_KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.HYPERISLAND_KEY_ALIAS }}
+          SECRET_KEY_PASS: ${{ secrets.HYPERISLAND_KEY_PASSWORD }}
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/hyperisland-release.p12"
+          if [ -n "$SECRET_KEYSTORE_B64" ] && [ -n "$SECRET_STORE_PASS" ] && [ -n "$SECRET_KEY_ALIAS" ] && [ -n "$SECRET_KEY_PASS" ]; then
+            echo "$SECRET_KEYSTORE_B64" | base64 -d > "$KEYSTORE_PATH"
+            echo "HYPERISLAND_KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "HYPERISLAND_KEYSTORE_PASSWORD=$SECRET_STORE_PASS" >> "$GITHUB_ENV"
+            echo "HYPERISLAND_KEY_ALIAS=$SECRET_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "HYPERISLAND_KEY_PASSWORD=$SECRET_KEY_PASS" >> "$GITHUB_ENV"
+            echo "SIGNING_MODE=repository-secret" >> "$GITHUB_ENV"
+          else
+            RAND_PASS="$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 32)"
+            echo "::add-mask::$RAND_PASS"
+            keytool -genkeypair -noprompt \
+              -storetype PKCS12 \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass "$RAND_PASS" \
+              -keypass "$RAND_PASS" \
+              -alias hyperisland-release \
+              -keyalg RSA -keysize 4096 -validity 10000 \
+              -dname "CN=HyperIsland Pro+, OU=Android Native, O=HyperIsland, L=Panama City, C=PA"
+            echo "HYPERISLAND_KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "HYPERISLAND_KEYSTORE_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
+            echo "HYPERISLAND_KEY_ALIAS=hyperisland-release" >> "$GITHUB_ENV"
+            echo "HYPERISLAND_KEY_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
+            echo "SIGNING_MODE=ephemeral-private-rsa4096" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run clean assembleDebug, testDebugUnitTest, lintDebug, and clean assembleRelease
+        id: gradle_build
+        run: |
+          mkdir -p releases
+          REPORT="releases/BUILD_VERIFICATION.txt"
+          : > "$REPORT"
+          {
+            echo "=== HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ==="
+            echo "Date (UTC): $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            echo "Commit: ${{ github.sha }}"
+            echo "Branch: ${{ github.ref_name }}"
+            echo "Signing mode: $SIGNING_MODE"
+            echo ""
+          } >> "$REPORT"
+
+          run_step() {
+            local label="$1"
+            shift
+            echo ">>> Running: $label"
+            echo "=== STEP: $label ===" >> "$REPORT"
+            if "$@" > "$RUNNER_TEMP/step.log" 2>&1; then
+              echo "STATUS: SUCCESS" >> "$REPORT"
+              tail -n 30 "$RUNNER_TEMP/step.log" >> "$REPORT"
+              echo "" >> "$REPORT"
+            else
+              echo "STATUS: FAILED" >> "$REPORT"
+              tail -n 120 "$RUNNER_TEMP/step.log" >> "$REPORT"
+              cat "$RUNNER_TEMP/step.log"
+              return 1
+            fi
+          }
+
+          run_step "./gradlew clean assembleDebug" ./gradlew --no-daemon clean assembleDebug
+          run_step "./gradlew testDebugUnitTest" ./gradlew --no-daemon testDebugUnitTest
+          run_step "./gradlew lintDebug" ./gradlew --no-daemon lintDebug
+          run_step "./gradlew clean assembleRelease" ./gradlew --no-daemon clean assembleRelease
+
+      - name: Verify signed release APK (aapt2, apksigner, zipalign, unzip, sha256)
+        if: success()
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          REPORT="releases/BUILD_VERIFICATION.txt"
+          test -f "$APK"
+
+          {
+            echo "=== APK FILE INFO ==="
+            ls -lh "$APK"
+            stat --format="Bytes: %s" "$APK"
+            echo ""
+            echo "=== SHA-256 ==="
+            sha256sum "$APK"
+            echo ""
+            echo "=== aapt2 dump badging ==="
+            "$BUILD_TOOLS/aapt2" dump badging "$APK" | head -n 45
+            echo ""
+            echo "=== apksigner verify --verbose --print-certs ==="
+            "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
+            echo ""
+            echo "=== zipalign -c -v 4 ==="
+            "$BUILD_TOOLS/zipalign" -c -v 4 "$APK" | tail -n 25
+            echo ""
+            echo "=== unzip -t ==="
+            unzip -t "$APK" | tail -n 15
+          } | tee -a "$REPORT"
+
+          cp "$APK" releases/HyperIsland-Pro-Plus-release.apk
+
+      - name: Clean up temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/hyperisland-release.p12"
+
+      - name: Upload APK and verification report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperIsland-Pro-Plus-Release-APK
+          path: |
+            app/build/outputs/apk/release/app-release.apk
+            releases/BUILD_VERIFICATION.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Sync verified APK & build report to working branch
+        if: always() && startsWith(github.ref, 'refs/heads/arena/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f releases/BUILD_VERIFICATION.txt
+          if [ -f releases/HyperIsland-Pro-Plus-release.apk ]; then
+            git add -f releases/HyperIsland-Pro-Plus-release.apk
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Build & verify signed release APK [skip ci]"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
