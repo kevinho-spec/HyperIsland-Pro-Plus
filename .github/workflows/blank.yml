@@ -1,0 +1,48 @@
+
+name: Build HyperIsland APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar SDK 36
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+          yes | sdkmanager --licenses
+
+      - name: Extraer proyecto Android
+        run: |
+          mkdir proyecto
+          unzip -q develop-android-dynamic-island.zip -d proyecto
+          find proyecto -name gradlew -type f
+
+      - name: Compilar APK
+        run: |
+          PROJECT_DIR=$(dirname "$(find proyecto -name gradlew -type f | head -n 1)")
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          bash gradlew assembleDebug
+
+      - name: Descargar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperIsland-APK
+          path: proyecto/**/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          
