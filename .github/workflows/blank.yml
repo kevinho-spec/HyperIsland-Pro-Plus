@@ -1,4 +1,5 @@
 
+
 name: Build HyperIsland APK
 
 on:
@@ -20,26 +21,42 @@ jobs:
 
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: ''
 
       - name: Instalar SDK 36
         run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
-          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Extraer proyecto Android
         run: |
           mkdir proyecto
           unzip -q develop-android-dynamic-island.zip -d proyecto
+
+          echo "Buscando proyecto Android..."
           find proyecto -name gradlew -type f
+
+          PROJECT_DIR="$(dirname "$(find proyecto -name gradlew -type f | head -n 1)")"
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "ERROR: No se encontró gradlew dentro del ZIP."
+            exit 1
+          fi
+
+          echo "Proyecto encontrado en: $PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+          rm -f "$PROJECT_DIR/local.properties"
 
       - name: Compilar APK
         run: |
-          PROJECT_DIR=$(dirname "$(find proyecto -name gradlew -type f | head -n 1)")
-          cd "$PROJECT_DIR"
           chmod +x gradlew
-          bash gradlew assembleDebug
+          ./gradlew --no-daemon assembleDebug
+        working-directory: ${{ env.PROJECT_DIR }}
 
-      - name: Descargar APK
+      - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: HyperIsland-APK
