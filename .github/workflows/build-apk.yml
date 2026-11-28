@@ -119,6 +119,28 @@ jobs:
           run_step "./gradlew lintDebug" ./gradlew --no-daemon lintDebug
           run_step "./gradlew clean assembleRelease" ./gradlew --no-daemon clean assembleRelease
 
+      - name: Align (4-byte page aligned) and sign release APK with V2 + V3 schemes
+        if: success()
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          ALIGNED_APK="$RUNNER_TEMP/app-release-aligned.apk"
+          SIGNED_APK="$RUNNER_TEMP/app-release-signed.apk"
+          test -f "$APK"
+
+          "$BUILD_TOOLS/zipalign" -f -p 4 "$APK" "$ALIGNED_APK"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$HYPERISLAND_KEYSTORE_FILE" \
+            --ks-pass "env:HYPERISLAND_KEYSTORE_PASSWORD" \
+            --ks-key-alias "$HYPERISLAND_KEY_ALIAS" \
+            --key-pass "env:HYPERISLAND_KEY_PASSWORD" \
+            --v1-signing-enabled false \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+          mv "$SIGNED_APK" "$APK"
+          rm -f "$ALIGNED_APK" "$SIGNED_APK.idsig"
+
       - name: Verify signed release APK (aapt2, apksigner, zipalign, unzip, sha256)
         if: success()
         run: |
