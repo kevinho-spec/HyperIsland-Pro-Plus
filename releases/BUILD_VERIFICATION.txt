@@ -1,6 +1,6 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-11-28 22:01:16 UTC
-Commit: e689c7c5ab2c371b99c8398321e93a11993f8492
+Date (UTC): 2026-11-28 22:45:42 UTC
+Commit: f54ca46f04792fa96634b5f51fb08e418859d316
 Branch: arena/b56fe133-hyperisland-pro-plus
 Signing mode: ephemeral-private-rsa4096
 
@@ -32,9 +32,9 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903282506.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795905949950.json
 
-BUILD SUCCESSFUL in 1m 42s
+BUILD SUCCESSFUL in 2m
 40 actionable tasks: 39 executed, 1 up-to-date
 
 === STEP: ./gradlew testDebugUnitTest ===
@@ -57,17 +57,17 @@ STATUS: SUCCESS
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:bundleDebugClassesToRuntimeJar
-> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903381519.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795906067053.json
 
-BUILD SUCCESSFUL in 14s
+BUILD SUCCESSFUL in 18s
 26 actionable tasks: 5 executed, 1 from cache, 20 up-to-date
 
 === STEP: ./gradlew lintDebug ===
@@ -98,14 +98,14 @@ STATUS: SUCCESS
 Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
 
 > Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903395865.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795906086219.json
 
-BUILD SUCCESSFUL in 31s
+BUILD SUCCESSFUL in 40s
 30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
 
 === STEP: ./gradlew clean assembleRelease ===
 STATUS: SUCCESS
-> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
@@ -122,26 +122,26 @@ STATUS: SUCCESS
 > Task :app:expandReleaseArtProfileWildcards
 > Task :app:mergeReleaseJavaResource
 > Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
-> Task :app:minifyReleaseWithR8
 > Task :app:convertShrunkResourcesToBinaryRelease
 > Task :app:optimizeReleaseResources
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795903427450.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1795906127454.json
 
-BUILD SUCCESSFUL in 1m 1s
+BUILD SUCCESSFUL in 1m 23s
 52 actionable tasks: 45 executed, 7 from cache
 
 === APK FILE INFO ===
--rw-r--r-- 1 runner runner 1.7M Nov 28 22:04 app/build/outputs/apk/release/app-release.apk
-Bytes: 1745029
+-rw-r--r-- 1 runner runner 1.7M Nov 28 22:50 app/build/outputs/apk/release/app-release.apk
+Bytes: 1743865
 
 === SHA-256 ===
-ce4cd1007ce93396719af0d36feb5d1d32f71ad8c639f51a04bf149670a27317  app/build/outputs/apk/release/app-release.apk
+797ef29179e0aee217a9eea16fd188dfbf310aba121844c8e0bcac733533102d  app/build/outputs/apk/release/app-release.apk
 
 === aapt2 dump badging ===
 package: name='com.hyperisland.redminote13proplus' versionCode='4' versionName='3.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
@@ -200,14 +200,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: CN=HyperIsland Pro Plus, OU=Android Native, O=HyperIsland, L=Panama City, C=PA
-Signer #1 certificate SHA-256 digest: 65fc47ae86f09c0c7176ca2bd171f6d886ff775e4c1e8ea04acb102332f71d27
-Signer #1 certificate SHA-1 digest: 00839d035e578b115cbbea6fcf402d5a01e62eec
-Signer #1 certificate MD5 digest: ca7a0a0a6276f98b49b58922f3a4c95f
+Signer #1 certificate SHA-256 digest: a6271713657856eac3567302d03b0474941f9ddbb625b543d5b0be9fbea063bc
+Signer #1 certificate SHA-1 digest: c24e6cf109ebb95f504a458ac2b3dee53eac7179
+Signer #1 certificate MD5 digest: 54c213b6b41de24e21cbd6c73e3be7b7
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 4096
-Signer #1 public key SHA-256 digest: 198d427018a6559e8bf10a5a713e2230e779a76eb813f256eb8cf15bcfd8bd67
-Signer #1 public key SHA-1 digest: 08131306500074c3b2511eb730b8b5f9dabed218
-Signer #1 public key MD5 digest: d6a44addab25805af08eb5a1651b5872
+Signer #1 public key SHA-256 digest: 56e4f8ced9eca7e98efcb863b24236f1bb09aea6d6f7514e9bd97e013fa288b2
+Signer #1 public key SHA-1 digest: bec00c8610d353dc09f51a49a5f0dbe42e456f1a
+Signer #1 public key MD5 digest: 2165e088b5a8ef0d3c302f37debe2087
 
 === zipalign -c -v 4 ===
  1612208 META-INF/androidx/collection/collection/LICENSE.txt (OK - compressed)
@@ -233,7 +233,7 @@ Signer #1 public key MD5 digest: d6a44addab25805af08eb5a1651b5872
  1639367 res/Qr.xml (OK - compressed)
  1639877 res/Vy.xml (OK - compressed)
  1640238 res/av.xml (OK - compressed)
- 1640524 resources.arsc (OK)
+ 1640532 resources.arsc (OK)
 Verification successful
 
 === unzip -t ===
