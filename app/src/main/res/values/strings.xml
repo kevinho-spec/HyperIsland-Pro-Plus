@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperIsland Pro+</string>
+    <string name="service_label">HyperIsland Pro+ · Isla Dinámica</string>
+    <string name="accessibility_description">Muestra la Isla Dinámica estilo iOS sobre la cámara frontal del Redmi Note 13 Pro+ 5G (HyperOS 3 / Android 16). No lee texto, contraseñas ni el contenido de la pantalla (canRetrieveWindowContent=false): solo utiliza la superposición de accesibilidad para posicionarse sobre el recorte de cámara.</string>
+    <string name="accessibility_summary">Isla Dinámica flotante sobre la cámara frontal</string>
+    <string name="notification_listener_label">HyperIsland Pro+ · Actividades en vivo</string>
+</resources>
