@@ -37,19 +37,34 @@ son normales.
    En `releases/BUILD_VERIFICATION.txt` la línea `Signing mode:` debe decir
    **`repository-secret`**. Si dice `ephemeral-private-rsa4096`, los secrets no están llegando.
 
-## Ruta rápida sin ordenador (solo el teléfono, con Termux)
+## Ruta rápida sin ordenador (Termux + gh, sin copiar y pegar)
+
+El script **solo vive en la rama de trabajo**, no en `main`:
 
 ```bash
-pkg install openssl coreutils git        # keytool no hace falta: el script usa openssl
-git clone https://github.com/kevinho-spec/HyperIsland-Pro-Plus.git
+pkg install openssl coreutils git gh
+git clone -b arena/959ac806-hyperisland-pro-plus \
+  https://github.com/kevinho-spec/HyperIsland-Pro-Plus.git
 cd HyperIsland-Pro-Plus
 bash tools/keystore/create-keystore.sh ~/keys
-termux-clipboard-set < ~/keys/hyperisland-release.p12.b64    # deja el base64 en el portapapeles
 ```
 
-Después, en el navegador del teléfono, pega el portapapeles en `HYPERISLAND_KEYSTORE_BASE64`.
-La contraseña la imprime el script **una sola vez**: cópiala al gestor de contraseñas antes de
-cerrar Termux.
+Crea tres archivos en `~/keys`: el `.p12`, su versión `.b64` y `hyperisland-secrets.env` (chmod 600).
+Además **autocomprueba** el keystore recién creado y muestra la huella SHA-256 del certificado, que
+es el mismo valor que luego publica el CI en `Signer #1 certificate SHA-256 digest`.
+
+Subida de los 4 secrets con tu propia cuenta (el agente no puede: `gh secret list` le da 403):
+
+```bash
+gh auth login        # HTTPS → login por navegador
+set -a; . ~/keys/hyperisland-secrets.env; set +a
+gh secret set HYPERISLAND_KEYSTORE_BASE64 < ~/keys/hyperisland-release.p12.b64
+gh secret set HYPERISLAND_KEYSTORE_PASSWORD --body "$HYPERISLAND_KEYSTORE_PASSWORD"
+gh secret set HYPERISLAND_KEY_ALIAS         --body "$HYPERISLAND_KEY_ALIAS"
+gh secret set HYPERISLAND_KEY_PASSWORD      --body "$HYPERISLAND_KEY_PASSWORD"
+gh secret list
+rm -f ~/keys/hyperisland-secrets.env
+```
 
 ## Verificación tras crear los secrets (protocolo exacto)
 
