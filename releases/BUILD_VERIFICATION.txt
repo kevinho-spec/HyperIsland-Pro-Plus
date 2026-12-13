@@ -1,40 +1,40 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-13 20:39:31 UTC
-Commit: 2449f785ea496d007871f1bae32cd4a194456b24
+Date (UTC): 2026-12-13 20:50:22 UTC
+Commit: 6ac68011041f3c8bf8a338aea56edac03b0cde5f
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: ephemeral-private-rsa4096
 
 === STEP: ./gradlew clean assembleDebug ===
 STATUS: SUCCESS
-> Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:processDebugResources
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugKotlin
-> Task :app:mergeExtDexDebug
-> Task :app:compileDebugJavaWithJavac
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
-> Task :app:processDebugJavaRes
 > Task :app:mergeDebugJniLibFolders
-> Task :app:mergeLibDexDebug
+> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugNativeLibs
-> Task :app:mergeProjectDexDebug
-> Task :app:mergeDebugJavaResource
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
 
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797194379535.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797195031248.json
 
-BUILD SUCCESSFUL in 2m 17s
+BUILD SUCCESSFUL in 2m 34s
 40 actionable tasks: 39 executed, 1 up-to-date
 
 === STEP: ./gradlew testDebugUnitTest (lógica de estado) ===
@@ -51,23 +51,23 @@ STATUS: SUCCESS
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
 > Task :app:processDebugUnitTestManifest
-> Task :app:generateDebugUnitTestConfig
 > Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797194512808.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797195181270.json
 
-BUILD SUCCESSFUL in 30s
+BUILD SUCCESSFUL in 34s
 31 actionable tasks: 8 executed, 1 from cache, 22 up-to-date
 
 === STEP: ./gradlew lintDebug ===
@@ -98,9 +98,9 @@ STATUS: SUCCESS
 Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
 
 > Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797194543422.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797195216251.json
 
-BUILD SUCCESSFUL in 46s
+BUILD SUCCESSFUL in 50s
 30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
 
 === STEP (no bloqueante): ./gradlew testDebugUnitTest (capturas Roborazzi) ===
@@ -121,9 +121,9 @@ STATUS: SUCCESS
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:processDebugUnitTestJavaRes UP-TO-DATE
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797194590545.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797195267334.json
 
-BUILD SUCCESSFUL in 20s
+BUILD SUCCESSFUL in 21s
 31 actionable tasks: 1 executed, 30 up-to-date
 
 === STEP: ./gradlew clean assembleRelease ===
@@ -132,18 +132,18 @@ STATUS: SUCCESS
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
-> Task :app:processReleaseResources
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
+> Task :app:processReleaseResources
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:compileReleaseKotlin
 > Task :app:compileReleaseJavaWithJavac
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:expandReleaseArtProfileWildcards
 > Task :app:mergeReleaseJavaResource
+> Task :app:expandReleaseArtProfileWildcards
 > Task :app:lintVitalAnalyzeRelease
 > Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
@@ -154,20 +154,20 @@ STATUS: SUCCESS
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797194611215.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797195289112.json
 
-BUILD SUCCESSFUL in 1m 28s
+BUILD SUCCESSFUL in 1m 40s
 52 actionable tasks: 45 executed, 7 from cache
 
 === APK FILE INFO ===
--rw-r--r-- 1 runner runner 1.7M Dec 13 20:44 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 1.7M Dec 13 20:56 app/build/outputs/apk/release/app-release.apk
 Bytes: 1760249
 
 === SHA-256 ===
-0fc85b4bfe2c15d896000a00fa8f8258af96e008864f08395728efeebb47da3d  app/build/outputs/apk/release/app-release.apk
+3f195b42d6c12181b1f44adf7090da0cad94ed48437cb6449cb9acdc587fb1da  app/build/outputs/apk/release/app-release.apk
 
 === aapt2 dump badging ===
-package: name='com.hyperisland.redminote13proplus' versionCode='14' versionName='4.1.0-e1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.hyperisland.redminote13proplus' versionCode='15' versionName='4.1.0-e1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'34'
 targetSdkVersion:'36'
 uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
@@ -223,14 +223,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: CN=HyperIsland Pro Plus, OU=Android Native, O=HyperIsland, L=Panama City, C=PA
-Signer #1 certificate SHA-256 digest: 4ffa6bb51ae7387804bd157f2514371ece01c9f94c7820a6fb2db1f450629dfc
-Signer #1 certificate SHA-1 digest: 359e421df73daffb4b29ab6abc83e948f9513023
-Signer #1 certificate MD5 digest: 607ab39a25a4a6b81962f4f8a060b928
+Signer #1 certificate SHA-256 digest: d9d6e12790317d2adbf2adbc85b17b09225f23622bd2ff4ce237e81407c720fd
+Signer #1 certificate SHA-1 digest: 0056f5f7cb5b2c444ef219de304675db0d25b40e
+Signer #1 certificate MD5 digest: 1e916ec6de3b0822b4649e24336778b1
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 4096
-Signer #1 public key SHA-256 digest: da60d125b0d54bfbfd1eba997a0580745e37f06b6122e8b08662316db4d0c60e
-Signer #1 public key SHA-1 digest: eb3666a660d88a1d86814caa7b66c9e6884d8bf5
-Signer #1 public key MD5 digest: 494feefa019b557ba4c6e8e4c10eaa82
+Signer #1 public key SHA-256 digest: 3f97668a86508d3df9039d81270400f2a6c7db58f51441bc60eb7f2bad5181a4
+Signer #1 public key SHA-1 digest: 08f61b45baecaa77b7d51615efda3a6b4f17468d
+Signer #1 public key MD5 digest: 57e2c946cc313488783afd58ea51484a
 
 === zipalign -c -v 4 ===
  1628592 META-INF/androidx/collection/collection/LICENSE.txt (OK - compressed)
