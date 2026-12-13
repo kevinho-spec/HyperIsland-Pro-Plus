@@ -37,6 +37,42 @@ son normales.
    En `releases/BUILD_VERIFICATION.txt` la línea `Signing mode:` debe decir
    **`repository-secret`**. Si dice `ephemeral-private-rsa4096`, los secrets no están llegando.
 
+## Ruta rápida sin ordenador (solo el teléfono, con Termux)
+
+```bash
+pkg install openssl coreutils git        # keytool no hace falta: el script usa openssl
+git clone https://github.com/kevinho-spec/HyperIsland-Pro-Plus.git
+cd HyperIsland-Pro-Plus
+bash tools/keystore/create-keystore.sh ~/keys
+termux-clipboard-set < ~/keys/hyperisland-release.p12.b64    # deja el base64 en el portapapeles
+```
+
+Después, en el navegador del teléfono, pega el portapapeles en `HYPERISLAND_KEYSTORE_BASE64`.
+La contraseña la imprime el script **una sola vez**: cópiala al gestor de contraseñas antes de
+cerrar Termux.
+
+## Verificación tras crear los secrets (protocolo exacto)
+
+1. El workflow se lanza solo con el siguiente push, o a mano desde **Actions → Build & Verify
+   HyperIsland Pro+ APK → Run workflow**.
+2. En `releases/BUILD_VERIFICATION.txt` deben cumplirse **las cuatro**:
+   - `Signing mode: repository-secret`
+   - `Keystore de los secrets validado (alias hyperisland).`
+   - `Signer #1 certificate SHA-256 digest:` con el valor de **tu** clave
+   - `=== CONTINUIDAD DE FIRMA ===` con `RESULTADO: misma firma` (a partir del segundo build)
+3. Lanza un **segundo** build y comprueba que el `SHA-256 digest` del certificado es **idéntico**.
+   Si coincide en dos runs distintos, la firma es estable de verdad.
+4. Solo entonces instala: **primera vez hay que desinstalar** la versión con clave efímera
+   (la que tengas del ciclo anterior). A partir de ahí, actualizaciones encima sin desinstalar.
+
+## Qué valida el CI automáticamente ahora
+
+| Comprobación | Dónde | Para qué |
+| --- | --- | --- |
+| `keytool -list` sobre el keystore de los secrets | paso *Prepare private release signing key* | Detecta base64 truncado, contraseña o alias equivocados **antes** de compilar |
+| `apksigner verify --print-certs` del APK anterior vs el nuevo | paso *Verify signed release APK* | Avisa en el reporte si la identidad de firma cambió y hay que desinstalar |
+| Gate de publicación | paso *Sync verified APK* | Nunca se publica un APK con clave efímera en la rama |
+
 ## Notas de seguridad
 
 - La clave privada **nunca** entra en el repositorio: `.gitignore` excluye `*.p12`, `*.jks`,

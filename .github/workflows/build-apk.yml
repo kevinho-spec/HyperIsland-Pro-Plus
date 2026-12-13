@@ -59,6 +59,14 @@ jobs:
           KEYSTORE_PATH="$RUNNER_TEMP/hyperisland-release.p12"
           if [ -n "$SECRET_KEYSTORE_B64" ] && [ -n "$SECRET_STORE_PASS" ] && [ -n "$SECRET_KEY_ALIAS" ] && [ -n "$SECRET_KEY_PASS" ]; then
             echo "$SECRET_KEYSTORE_B64" | base64 -d > "$KEYSTORE_PATH"
+            # Validación temprana: si el base64, la contraseña o el alias están mal, fallamos AQUÍ
+            # con un mensaje claro, en lugar de 4 minutos después dentro de apksigner.
+            if ! keytool -list -keystore "$KEYSTORE_PATH" \
+                   -storepass:env SECRET_STORE_PASS -alias "$SECRET_KEY_ALIAS" >/dev/null 2>&1; then
+              echo "::error::El keystore de los secrets no se abre con esa contraseña y alias. Revisa HYPERISLAND_KEYSTORE_BASE64 (base64 completo, una sola línea), HYPERISLAND_KEYSTORE_PASSWORD y HYPERISLAND_KEY_ALIAS."
+              exit 1
+            fi
+            echo "Keystore de los secrets validado (alias $SECRET_KEY_ALIAS)."
             echo "HYPERISLAND_KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
             echo "HYPERISLAND_KEYSTORE_PASSWORD=$SECRET_STORE_PASS" >> "$GITHUB_ENV"
             echo "HYPERISLAND_KEY_ALIAS=$SECRET_KEY_ALIAS" >> "$GITHUB_ENV"
@@ -187,6 +195,28 @@ jobs:
             echo "=== unzip -t ==="
             unzip -t "$APK" | tail -n 15
           } | tee -a "$REPORT"
+
+          # ------- Control de continuidad de firma: no cambiar la identidad en silencio
+          PUBLISHED="releases/HyperIsland-Pro-Plus-release.apk"
+          if [ "${SIGNING_MODE:-}" = "repository-secret" ] && [ -f "$PUBLISHED" ]; then
+            OLD_CERT="$("$BUILD_TOOLS/apksigner" verify --print-certs "$PUBLISHED" 2>/dev/null \
+              | grep -m1 'certificate SHA-256 digest' | sed 's/.*digest: //')"
+            NEW_CERT="$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" 2>/dev/null \
+              | grep -m1 'certificate SHA-256 digest' | sed 's/.*digest: //')"
+            {
+              echo ""
+              echo "=== CONTINUIDAD DE FIRMA ==="
+              echo "APK publicado antes : ${OLD_CERT:-desconocido}"
+              echo "APK nuevo           : ${NEW_CERT:-desconocido}"
+            } >> "$REPORT"
+            if [ -n "$OLD_CERT" ] && [ "$OLD_CERT" != "$NEW_CERT" ]; then
+              echo "RESULTADO: la firma CAMBIA respecto al APK anterior." >> "$REPORT"
+              echo "Accion: desinstalar UNA vez en el telefono antes de instalar este APK." >> "$REPORT"
+              echo "::warning::La firma cambió respecto al APK publicado: desinstala la app una vez antes de instalar la nueva"
+            else
+              echo "RESULTADO: misma firma. Actualizacion directa, sin desinstalar." >> "$REPORT"
+            fi
+          fi
 
           if [ "${SIGNING_MODE:-}" = "repository-secret" ]; then
             cp "$APK" releases/HyperIsland-Pro-Plus-release.apk
