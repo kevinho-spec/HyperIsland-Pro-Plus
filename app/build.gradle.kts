@@ -39,8 +39,11 @@ android {
         // de compatibilidad que no se pueden probar. Cubre HyperOS 1/2/3.
         minSdk = 34
         targetSdk = 36
-        versionCode = 5
-        versionName = "4.0.0-alpha01"
+        // Cada build de CI sube el versionCode (GITHUB_RUN_NUMBER). Sin esto, dos builds distintos
+        // comparten versionCode y Android no deja instalar el segundo como actualización.
+        // Fallback local: 5 (último publicado con la numeración manual).
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 5
+        versionName = "4.1.0-e1"
     }
 
     signingConfigs {
