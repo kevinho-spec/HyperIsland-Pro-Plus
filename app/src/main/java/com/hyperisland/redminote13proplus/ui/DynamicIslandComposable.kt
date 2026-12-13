@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyperisland.redminote13proplus.config.IslandPreferences
+import com.hyperisland.redminote13proplus.designsystem.liquidGlass
 import com.hyperisland.redminote13proplus.config.UnlockAnimStyle
 import com.hyperisland.redminote13proplus.state.ActivitySlot
 import com.hyperisland.redminote13proplus.state.IslandAction
@@ -165,17 +166,11 @@ fun DynamicIslandRoot(
                     .width(animWidth)
                     .height(animHeight)
                     .clip(RoundedCornerShape(animRadius))
-                    .background(Color.Black)
-                    .then(
-                        if (cfg.showOledRim) {
-                            Modifier.border(
-                                width = 0.85.dp,
-                                color = Color.White.copy(alpha = 0.16f),
-                                shape = RoundedCornerShape(animRadius),
-                            )
-                        } else {
-                            Modifier
-                        },
+                    .liquidGlass(
+                        radius = animRadius,
+                        expanded = state.mode == IslandMode.EXPANDED || isUnlocking,
+                        accent = kindColor(state.primaryKind),
+                        showRim = cfg.showOledRim,
                     )
                     .pointerInput(isIdle, isUnlocking) {
                         if (isIdle || isUnlocking) return@pointerInput

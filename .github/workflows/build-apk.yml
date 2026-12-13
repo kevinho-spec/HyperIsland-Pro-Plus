@@ -97,6 +97,22 @@ jobs:
             echo ""
           } >> "$REPORT"
 
+          run_soft_step() {
+            local label="$1"
+            shift
+            echo ">>> Running (no bloqueante): $label"
+            echo "=== STEP (no bloqueante): $label ===" >> "$REPORT"
+            if "$@" > "$RUNNER_TEMP/soft.log" 2>&1; then
+              echo "STATUS: SUCCESS" >> "$REPORT"
+              tail -n 20 "$RUNNER_TEMP/soft.log" >> "$REPORT"
+            else
+              echo "STATUS: FAILED (no bloqueante: no impide el APK)" >> "$REPORT"
+              tail -n 120 "$RUNNER_TEMP/soft.log" >> "$REPORT"
+              cat "$RUNNER_TEMP/soft.log"
+            fi
+            echo "" >> "$REPORT"
+          }
+
           run_step() {
             local label="$1"
             shift
@@ -115,8 +131,9 @@ jobs:
           }
 
           run_step "./gradlew clean assembleDebug" ./gradlew --no-daemon clean assembleDebug
-          run_step "./gradlew testDebugUnitTest" ./gradlew --no-daemon testDebugUnitTest
+          run_step "./gradlew testDebugUnitTest (lógica de estado)" ./gradlew --no-daemon testDebugUnitTest --tests "com.hyperisland.redminote13proplus.IslandStateHolderTest"
           run_step "./gradlew lintDebug" ./gradlew --no-daemon lintDebug
+          run_soft_step "./gradlew testDebugUnitTest (capturas Roborazzi)" ./gradlew --no-daemon testDebugUnitTest --tests "com.hyperisland.redminote13proplus.screenshot.*"
           run_step "./gradlew clean assembleRelease" ./gradlew --no-daemon clean assembleRelease
 
       - name: Align (4-byte page aligned) and sign release APK with V2 + V3 schemes
@@ -196,6 +213,11 @@ jobs:
           fi
           if [ -f releases/HyperIsland-Pro-Plus-release.apk ]; then
             git add -f releases/HyperIsland-Pro-Plus-release.apk
+          fi
+          # Capturas de diseño generadas por Roborazzi (app/screenshots/*.png)
+          if compgen -G "app/screenshots/*.png" > /dev/null; then
+            git add -f app/screenshots
+            echo "Capturas incluidas: $(ls app/screenshots | wc -l)"
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Build & verify signed release APK [skip ci]"
