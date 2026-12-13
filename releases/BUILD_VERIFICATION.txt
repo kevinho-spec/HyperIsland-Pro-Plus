@@ -1,44 +1,58 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-13 18:52:51 UTC
-Commit: 1d64b1ba1100788dd7e61e2d88e6bea17fa4edee
+Date (UTC): 2026-12-13 20:05:12 UTC
+Commit: e4f79c28be520f015508261639dd4061f6830f03
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: ephemeral-private-rsa4096
 
 === STEP: ./gradlew clean assembleDebug ===
 STATUS: SUCCESS
+> Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJniLibFolders
-> Task :app:checkDebugDuplicateClasses
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeDebugNativeLibs
 > Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:mergeLibDexDebug
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
-
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
+> Task :app:checkDebugDuplicateClasses
 > Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
 > Task :app:mergeDebugGlobalSynthetics
 > Task :app:processDebugJavaRes
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugJavaResource
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797187977639.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797192317932.json
 
-BUILD SUCCESSFUL in 1m 59s
+BUILD SUCCESSFUL in 1m 47s
 40 actionable tasks: 39 executed, 1 up-to-date
 
 === STEP: ./gradlew testDebugUnitTest (lógica de estado) ===
-STATUS: SUCCESS
+STATUS: FAILED
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
 > Task :app:parseDebugLocalResources UP-TO-DATE
 > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
 > Task :app:extractDeepLinksDebug UP-TO-DATE
@@ -50,8 +64,8 @@ STATUS: SUCCESS
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
@@ -59,219 +73,35 @@ STATUS: SUCCESS
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
 > Task :app:processDebugUnitTestManifest
-> Task :app:generateDebugUnitTestConfig
 > Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
-> Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797188093738.json
+> Task :app:testDebugUnitTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797192422581.json
 
-BUILD SUCCESSFUL in 26s
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> Could not resolve all files for configuration ':app:debugUnitTestRuntimeClasspath'.
+   > Failed to transform nativeruntime-dist-compat-1.0.20.jar (org.robolectric:nativeruntime-dist-compat:1.0.20) to match attributes {artifactType=android-classes-jar, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+      > Could not download nativeruntime-dist-compat-1.0.20.jar (org.robolectric:nativeruntime-dist-compat:1.0.20)
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.20/nativeruntime-dist-compat-1.0.20.jar'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.20/nativeruntime-dist-compat-1.0.20.jar'. Received status code 429 from server: Too Many Requests
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 21s
 31 actionable tasks: 8 executed, 1 from cache, 22 up-to-date
 
-=== STEP: ./gradlew lintDebug ===
-STATUS: SUCCESS
-> Task :app:parseDebugLocalResources UP-TO-DATE
-> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksDebug UP-TO-DATE
-> Task :app:processDebugMainManifest UP-TO-DATE
-> Task :app:processDebugManifest UP-TO-DATE
-> Task :app:processDebugManifestForPackage UP-TO-DATE
-> Task :app:processDebugResources UP-TO-DATE
-> Task :app:compileDebugKotlin UP-TO-DATE
-> Task :app:javaPreCompileDebug UP-TO-DATE
-> Task :app:compileDebugJavaWithJavac UP-TO-DATE
-> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
-> Task :app:preDebugAndroidTestBuild SKIPPED
-> Task :app:generateDebugAndroidTestResValues FROM-CACHE
-> Task :app:generateDebugAndroidTestLintModel
-> Task :app:extractProguardFiles
-> Task :app:generateDebugLintReportModel
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:generateDebugUnitTestLintModel
-> Task :app:lintAnalyzeDebugAndroidTest
-> Task :app:lintAnalyzeDebugUnitTest
-> Task :app:lintAnalyzeDebug
-
-> Task :app:lintReportDebug
-Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
-
-> Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797188120608.json
-
-BUILD SUCCESSFUL in 40s
-30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
-
-=== STEP (no bloqueante): ./gradlew testDebugUnitTest (capturas Roborazzi) ===
-STATUS: SUCCESS
-> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
-> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
-> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:mergeDebugShaders UP-TO-DATE
-> Task :app:compileDebugShaders NO-SOURCE
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:mergeDebugAssets UP-TO-DATE
-> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
-> Task :app:processDebugUnitTestManifest UP-TO-DATE
-> Task :app:generateDebugUnitTestConfig UP-TO-DATE
-> Task :app:processDebugJavaRes UP-TO-DATE
-> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
-> Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797188161037.json
-
-BUILD SUCCESSFUL in 19s
-31 actionable tasks: 1 executed, 30 up-to-date
-
-=== STEP: ./gradlew clean assembleRelease ===
-STATUS: SUCCESS
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:collectReleaseDependencies
-> Task :app:processReleaseResources
-> Task :app:sdkReleaseDependencyData
-> Task :app:validateSigningRelease
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
-> Task :app:compileReleaseKotlin
-> Task :app:compileReleaseJavaWithJavac
-> Task :app:mergeReleaseGeneratedProguardFiles
-> Task :app:processReleaseJavaRes
-> Task :app:generateReleaseLintVitalReportModel
-> Task :app:mergeReleaseJavaResource
-> Task :app:expandReleaseArtProfileWildcards
-> Task :app:lintVitalAnalyzeRelease
-> Task :app:lintVitalReportRelease
-> Task :app:lintVitalRelease
-> Task :app:minifyReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryRelease
-> Task :app:optimizeReleaseResources
-> Task :app:compileReleaseArtProfile
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797188181002.json
-
-BUILD SUCCESSFUL in 1m 20s
-52 actionable tasks: 45 executed, 7 from cache
-
-=== APK FILE INFO ===
--rw-r--r-- 1 runner runner 1.7M Dec 13 18:57 app/build/outputs/apk/release/app-release.apk
-Bytes: 1743865
-
-=== SHA-256 ===
-b780f1122d899f585db1f5f9327daca72e1879dab64f924f8913966c00f6af97  app/build/outputs/apk/release/app-release.apk
-
-=== aapt2 dump badging ===
-package: name='com.hyperisland.redminote13proplus' versionCode='5' versionName='4.0.0-alpha01' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
-minSdkVersion:'34'
-targetSdkVersion:'36'
-uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
-uses-permission: name='com.hyperisland.redminote13proplus.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
-application-label:'HyperIsland Pro+'
-application-label-af:'HyperIsland Pro+'
-application-label-am:'HyperIsland Pro+'
-application-label-ar:'HyperIsland Pro+'
-application-label-as:'HyperIsland Pro+'
-application-label-az:'HyperIsland Pro+'
-application-label-be:'HyperIsland Pro+'
-application-label-bg:'HyperIsland Pro+'
-application-label-bn:'HyperIsland Pro+'
-application-label-bs:'HyperIsland Pro+'
-application-label-ca:'HyperIsland Pro+'
-application-label-cs:'HyperIsland Pro+'
-application-label-da:'HyperIsland Pro+'
-application-label-de:'HyperIsland Pro+'
-application-label-el:'HyperIsland Pro+'
-application-label-en-AU:'HyperIsland Pro+'
-application-label-en-CA:'HyperIsland Pro+'
-application-label-en-GB:'HyperIsland Pro+'
-application-label-en-IN:'HyperIsland Pro+'
-application-label-en-XC:'HyperIsland Pro+'
-application-label-es:'HyperIsland Pro+'
-application-label-es-US:'HyperIsland Pro+'
-application-label-et:'HyperIsland Pro+'
-application-label-eu:'HyperIsland Pro+'
-application-label-fa:'HyperIsland Pro+'
-application-label-fi:'HyperIsland Pro+'
-application-label-fr:'HyperIsland Pro+'
-application-label-fr-CA:'HyperIsland Pro+'
-application-label-gl:'HyperIsland Pro+'
-application-label-gu:'HyperIsland Pro+'
-application-label-hi:'HyperIsland Pro+'
-application-label-hr:'HyperIsland Pro+'
-application-label-hu:'HyperIsland Pro+'
-application-label-hy:'HyperIsland Pro+'
-application-label-in:'HyperIsland Pro+'
-application-label-is:'HyperIsland Pro+'
-application-label-it:'HyperIsland Pro+'
-application-label-iw:'HyperIsland Pro+'
-application-label-ja:'HyperIsland Pro+'
-application-label-ka:'HyperIsland Pro+'
-
-=== apksigner verify --verbose --print-certs ===
-Verifies
-Verified using v1 scheme (JAR signing): false
-Verified using v2 scheme (APK Signature Scheme v2): false
-Verified using v3 scheme (APK Signature Scheme v3): true
-Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v4 scheme (APK Signature Scheme v4): false
-Verified for SourceStamp: false
-Number of signers: 1
-Signer #1 certificate DN: CN=HyperIsland Pro Plus, OU=Android Native, O=HyperIsland, L=Panama City, C=PA
-Signer #1 certificate SHA-256 digest: 5752ca19aaf9a120e9c7c788eb753fbe8fbdaf3615bf1c56f4ba6e2d903bee01
-Signer #1 certificate SHA-1 digest: 64b48e25a715689c91e1ae8f740bd4a7403afabc
-Signer #1 certificate MD5 digest: 67729f33f5fd551e6e584d97e56776b5
-Signer #1 key algorithm: RSA
-Signer #1 key size (bits): 4096
-Signer #1 public key SHA-256 digest: 8cccaffcc95f1910d2dde464cadb6e3802d7573472d7473579a5c4f248a6df50
-Signer #1 public key SHA-1 digest: d2bdc89436927d18a4a9f25338262460419bbf1f
-Signer #1 public key MD5 digest: be0afbf8958faa37bbdb3adc0c1e6e86
-
-=== zipalign -c -v 4 ===
- 1612208 META-INF/androidx/collection/collection/LICENSE.txt (OK - compressed)
- 1615863 META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt (OK - compressed)
- 1619512 META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt (OK - compressed)
- 1623148 META-INF/kotlinx_coroutines_android.version (OK - compressed)
- 1623226 META-INF/kotlinx_coroutines_core.version (OK - compressed)
- 1623286 META-INF/services/g4.r (OK - compressed)
- 1623345 META-INF/services/h4.a (OK - compressed)
- 1623410 kotlin-tooling-metadata.json (OK - compressed)
- 1623769 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)
- 1624378 kotlin/collections/collections.kotlin_builtins (OK - compressed)
- 1626291 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)
- 1627447 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)
- 1627633 kotlin/internal/internal.kotlin_builtins (OK - compressed)
- 1628049 kotlin/kotlin.kotlin_builtins (OK - compressed)
- 1633457 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)
- 1634879 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)
- 1636363 AndroidManifest.xml (OK - compressed)
- 1638399 res/-N.xml (OK - compressed)
- 1638823 res/4j.xml (OK - compressed)
- 1639091 res/E4.xml (OK - compressed)
- 1639373 res/Qr.xml (OK - compressed)
- 1639883 res/Vy.xml (OK - compressed)
- 1640244 res/av.xml (OK - compressed)
- 1640536 resources.arsc (OK)
-Verification successful
-
-=== unzip -t ===
-    testing: kotlin/concurrent/atomics/atomics.kotlin_builtins   OK
-    testing: kotlin/coroutines/coroutines.kotlin_builtins   OK
-    testing: kotlin/internal/internal.kotlin_builtins   OK
-    testing: kotlin/kotlin.kotlin_builtins   OK
-    testing: kotlin/ranges/ranges.kotlin_builtins   OK
-    testing: kotlin/reflect/reflect.kotlin_builtins   OK
-    testing: AndroidManifest.xml      OK
-    testing: res/-N.xml               OK
-    testing: res/4j.xml               OK
-    testing: res/E4.xml               OK
-    testing: res/Qr.xml               OK
-    testing: res/Vy.xml               OK
-    testing: res/av.xml               OK
-    testing: resources.arsc           OK
-No errors detected in compressed data of app/build/outputs/apk/release/app-release.apk.
+=== GATE DE FIRMA ===
+Modo: ephemeral-private-rsa4096
+RESULTADO: APK NO publicado en la rama (clave efímera).
+Codigo, tests, lint y verificacion del APK: ejecutados y registrados arriba.
+Para habilitar la publicacion, configura los secrets HYPERISLAND_KEYSTORE_*.
