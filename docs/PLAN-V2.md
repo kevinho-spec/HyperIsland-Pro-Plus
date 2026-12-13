@@ -237,23 +237,39 @@ Archivos: `sources/LyricsProvider.kt` **(n)**, `feature/player/LyricsView.kt` **
 
 ---
 
-## 6. Decisiones que necesito de ti
+## 6. Decisiones tomadas por el propietario (2026-12-13)
 
-**6.1 Servicio en primer plano (objetivo 1).** Mi recomendación: **no** añadirlo. El servicio de
-accesibilidad ya lo mantiene el sistema; un FGS añade notificación permanente (choca con el objetivo
-8) y no impide que HyperOS mate el proceso. Si aun así lo quieres: `FOREGROUND_SERVICE_SPECIAL_USE`,
-notificación visible y explicación en la app. ¿Sí o no?
+| ID | Decisión | Consecuencia en el plan |
+| --- | --- | --- |
+| 6.1 | **FGS: SÍ** — se acepta notificación permanente, con opción de detener y consumo optimizado | E1 añade `IslandForegroundService` + `POST_NOTIFICATIONS` + `FOREGROUND_SERVICE_SPECIAL_USE` y acción **Detener** en la notificación y en Ajustes |
+| 6.2 | **Notificaciones: MODO CONSERVADOR** — no cancelar ni silenciar notificaciones ajenas | E3 **elimina** `snoozeNotification` y `cancelNotification` del diseño. Solo: historial propio, guía en la app para desactivar emergentes por app, y deduplicación **visual** dentro de HyperIsland |
+| 6.3 | **Letras: INTERNET autorizado** para LRCLIB, opt-in, desactivable | E6 implementa `LyricsProvider` con caché, solo título+artista, sin datos de usuario, apagado por defecto |
+| 6.4 | **Firma**: gate pendiente | No se escribe código hasta `Signing mode: repository-secret` |
 
-**6.2 Duplicados (objetivo 8).** ¿Autorizas el "modo concentrador" con `snoozeNotification`
-(la notificación desaparece de la cortina mientras la Isla la muestra y reaparece después), o
-prefieres la vía conservadora: solo guía para desactivar "emergentes" por app en Ajustes y nada de
-tocar notificaciones del sistema?
+### 6.1-bis Detalle de implementación del FGS (E1)
 
-**6.3 Letras (objetivo 6).** ¿Autorizas **permiso INTERNET** para LRCLIB (opt-in) — es el primer
-permiso de red del proyecto y cambia el perfil de privacidad — o dejamos E6 sin letras y solo con
-subtítulos provenientes de la propia notificación?
+- Tipo: `FOREGROUND_SERVICE_SPECIAL_USE` (API 34+), con `<property
+  android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE">` descriptivo.
+- Permisos: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`.
+- Notificación: canal propio de baja importancia, texto fijo ("Isla activa"), **acción Detener** y
+  acción "Abrir HyperIsland". Sin sonido ni *heads-up*.
+- Se arranca **desde la Activity** (primer plano) para no depender de exenciones de inicio en
+  segundo plano; `START_STICKY` para recuperación.
+- Optimización: sin *wake locks*, sin *timers* propios; el servicio solo mantiene el proceso vivo y
+  refleja el estado de la Isla. Todo el trabajo real sigue en el `AccessibilityService`.
+- **Honestidad técnica**: un FGS **no impide** que HyperOS mate el proceso ni sustituye al servicio de
+  accesibilidad; reduce la probabilidad y da al usuario un punto de control explícito. La
+  verificación real exige tu prueba en el dispositivo.
 
-**6.4 Firma (gate §0).** Sin esto no empiezo. Cuatro secrets y aviso.
+### 6.2-bis Consecuencia del modo conservador
+
+Sin `snoozeNotification`/`cancelNotification`, HyperIsland **no puede** impedir que HyperOS muestre
+su notificación emergente. Lo que sí hará:
+
+1. Mostrar la notificación **una sola vez** dentro de la Isla (deduplicación por `key` + paquete).
+2. Ofrecer en Ajustes un asistente que abre la pantalla de **notificaciones emergentes** de cada app
+   (vía oficial de Android) y la de HyperOS para desactivarlas.
+3. Nunca tocar la cortina, ni el historial del sistema, ni el contenido de la notificación original.
 
 ---
 
