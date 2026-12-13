@@ -64,6 +64,7 @@ jobs:
             echo "HYPERISLAND_KEY_ALIAS=$SECRET_KEY_ALIAS" >> "$GITHUB_ENV"
             echo "HYPERISLAND_KEY_PASSWORD=$SECRET_KEY_PASS" >> "$GITHUB_ENV"
             echo "SIGNING_MODE=repository-secret" >> "$GITHUB_ENV"
+            echo "mode=repository-secret" >> "$GITHUB_OUTPUT"
           else
             RAND_PASS="$(openssl rand -hex 24)"
             echo "::add-mask::$RAND_PASS"
@@ -80,6 +81,7 @@ jobs:
             echo "HYPERISLAND_KEY_ALIAS=hyperisland-release" >> "$GITHUB_ENV"
             echo "HYPERISLAND_KEY_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
             echo "SIGNING_MODE=ephemeral-private-rsa4096" >> "$GITHUB_ENV"
+            echo "mode=ephemeral" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run clean assembleDebug, testDebugUnitTest, lintDebug, and clean assembleRelease
@@ -186,21 +188,30 @@ jobs:
             unzip -t "$APK" | tail -n 15
           } | tee -a "$REPORT"
 
-          cp "$APK" releases/HyperIsland-Pro-Plus-release.apk
+          if [ "${SIGNING_MODE:-}" = "repository-secret" ]; then
+            cp "$APK" releases/HyperIsland-Pro-Plus-release.apk
+          fi
 
       - name: Clean up temporary signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/hyperisland-release.p12"
 
-      - name: Upload APK and verification report artifacts
+      - name: Upload verification report (siempre)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: HyperIsland-Pro-Plus-Release-APK
-          path: |
-            app/build/outputs/apk/release/app-release.apk
-            releases/BUILD_VERIFICATION.txt
+          name: HyperIsland-Build-Report
+          path: releases/BUILD_VERIFICATION.txt
           if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload release APK (solo con firma estable)
+        if: always() && steps.signing.outputs.mode == 'repository-secret'
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperIsland-Pro-Plus-Release-APK
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
           retention-days: 30
 
       - name: Sync verified APK & build report to working branch
@@ -208,10 +219,31 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # ------------------------------------------------------------------ GATE DE FIRMA
+          # Un APK firmado con clave efímera NO se publica: cambiaría la identidad de firma y
+          # rompería la continuidad de actualizaciones del usuario.
+          PUBLISH_APK=0
+          if [ "${SIGNING_MODE:-}" = "repository-secret" ]; then
+            PUBLISH_APK=1
+          else
+            {
+              echo ""
+              echo "=== GATE DE FIRMA ==="
+              echo "Modo: ${SIGNING_MODE:-desconocido}"
+              echo "RESULTADO: APK NO publicado en la rama (clave efímera)."
+              echo "Codigo, tests, lint y verificacion del APK: ejecutados y registrados arriba."
+              echo "Para habilitar la publicacion, configura los secrets HYPERISLAND_KEYSTORE_*."
+            } >> "$REPORT"
+            echo "::warning::APK no publicado: firma efimera (faltan los secrets HYPERISLAND_KEYSTORE_*)"
+            # El APK publicado anteriormente no se toca
+            git checkout -- releases/HyperIsland-Pro-Plus-release.apk 2>/dev/null || true
+          fi
+
           if [ -f releases/BUILD_VERIFICATION.txt ]; then
             git add -f releases/BUILD_VERIFICATION.txt
           fi
-          if [ -f releases/HyperIsland-Pro-Plus-release.apk ]; then
+          if [ "$PUBLISH_APK" = "1" ] && [ -f releases/HyperIsland-Pro-Plus-release.apk ]; then
             git add -f releases/HyperIsland-Pro-Plus-release.apk
           fi
           # Capturas de diseño generadas por Roborazzi (app/screenshots/*.png)

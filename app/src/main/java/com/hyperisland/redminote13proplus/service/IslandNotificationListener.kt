@@ -18,6 +18,7 @@ import com.hyperisland.redminote13proplus.state.IslandAction
 import com.hyperisland.redminote13proplus.state.IslandMode
 import com.hyperisland.redminote13proplus.state.IslandStateHolder
 import com.hyperisland.redminote13proplus.state.LiveActivityKind
+import com.hyperisland.redminote13proplus.state.PrivacySource
 import java.util.Locale
 
 /**
@@ -66,13 +67,18 @@ class IslandNotificationListener : NotificationListenerService() {
         private val DESTRUCTIVE_ACTION_HINTS = listOf("colgar", "rechazar", "finalizar", "detener", "parar", "decline", "reject", "hang", "end", "stop")
     }
 
+    /** Notificaciones de grabación activas (dueñas de la fuente MIC_NOTIFICATION). */
     private val activeMicNotificationKeys = mutableSetOf<String>()
+
+    /** Llamadas activas (dueñas de la fuente CALL). */
+    private val activeCallKeys = mutableSetOf<String>()
 
     override fun onListenerConnected() {
         super.onListenerConnected()
         isConnected = true
         IslandPreferences.load(this)
         activeMicNotificationKeys.clear()
+        activeCallKeys.clear()
         val active = runCatching { activeNotifications?.toList() }.getOrNull().orEmpty()
         active.sortedBy { it.postTime }.forEach(::handleNotification)
         syncMicPrivacyIndicator()
@@ -82,7 +88,9 @@ class IslandNotificationListener : NotificationListenerService() {
     override fun onListenerDisconnected() {
         isConnected = false
         activeMicNotificationKeys.clear()
-        IslandStateHolder.setPrivacyMic(false)
+        activeCallKeys.clear()
+        IslandStateHolder.setPrivacySource(PrivacySource.MIC_NOTIFICATION, false)
+        IslandStateHolder.setPrivacySource(PrivacySource.CALL, false)
         super.onListenerDisconnected()
     }
 
@@ -93,7 +101,9 @@ class IslandNotificationListener : NotificationListenerService() {
 
     override fun onNotificationRemoved(sbn: StatusBarNotification?) {
         sbn ?: return
-        if (activeMicNotificationKeys.remove(sbn.key)) {
+        val wasMic = activeMicNotificationKeys.remove(sbn.key)
+        val wasCall = activeCallKeys.remove(sbn.key)
+        if (wasMic || wasCall) {
             syncMicPrivacyIndicator()
         }
         IslandStateHolder.clearActivity(notificationKey = sbn.key, packageName = sbn.packageName)
@@ -127,15 +137,21 @@ class IslandNotificationListener : NotificationListenerService() {
         val actions = extractActions(notification)
 
         val isCall = category == Notification.CATEGORY_CALL || template.contains("CallStyle")
-        val isRecording = isOngoing && isRecordingNotification(pkg, rawTitle, rawText)
+        val isRecording = isOngoing && isRecordingNotification(pkg, rawTitle, rawText, actions)
 
-        // Actualizar indicador de privacidad de micrófono basado en llamadas/grabaciones activas
-        if (isCall || isRecording) {
-            activeMicNotificationKeys.add(sbn.key)
-            syncMicPrivacyIndicator()
-        } else if (activeMicNotificationKeys.remove(sbn.key)) {
-            syncMicPrivacyIndicator()
+        // Cada tipo alimenta SU fuente de privacidad; ninguna pisa a la otra (defecto 5.1).
+        var privacyChanged = false
+        if (isCall) {
+            privacyChanged = activeCallKeys.add(sbn.key) || privacyChanged
+        } else {
+            privacyChanged = activeCallKeys.remove(sbn.key) || privacyChanged
         }
+        if (isRecording) {
+            privacyChanged = activeMicNotificationKeys.add(sbn.key) || privacyChanged
+        } else {
+            privacyChanged = activeMicNotificationKeys.remove(sbn.key) || privacyChanged
+        }
+        if (privacyChanged) syncMicPrivacyIndicator()
 
         if (rawTitle.isBlank() && rawText.isBlank() && !isMedia && !isCall) return
 
@@ -246,7 +262,14 @@ class IslandNotificationListener : NotificationListenerService() {
 
     private fun syncMicPrivacyIndicator() {
         val enabled = IslandPreferences.settings.value.enablePrivacyDots
-        IslandStateHolder.setPrivacyMic(enabled && activeMicNotificationKeys.isNotEmpty())
+        IslandStateHolder.setPrivacySource(
+            PrivacySource.MIC_NOTIFICATION,
+            enabled && activeMicNotificationKeys.isNotEmpty(),
+        )
+        IslandStateHolder.setPrivacySource(
+            PrivacySource.CALL,
+            enabled && activeCallKeys.isNotEmpty(),
+        )
     }
 
     private data class ResolvedMedia(
@@ -325,12 +348,28 @@ class IslandNotificationListener : NotificationListenerService() {
             (clockApp && (chronometer || category == Notification.CATEGORY_ALARM || category == null))
     }
 
-    private fun isRecordingNotification(pkg: String, title: String, text: String): Boolean {
+    /**
+     * Detección de grabación deliberadamente estricta.
+     *
+     * Antes bastaba con que el texto mencionara "microphone"/"voz" para encender el punto naranja y
+     * mostrar "Grabando" (falsos positivos, defecto 5.3). Ahora se exige paquete de grabador
+     * conocido **o** (texto compatible **y** una acción de detener en la propia notificación).
+     */
+    private fun isRecordingNotification(
+        pkg: String,
+        title: String,
+        text: String,
+        actions: List<IslandAction>,
+    ): Boolean {
         val lowerPkg = pkg.lowercase(Locale.ROOT)
         val lowerCombined = "$title $text".lowercase(Locale.ROOT)
         val pkgHint = RECORDER_PACKAGE_HINTS.any { lowerPkg.contains(it) }
         val textHint = RECORDER_TEXT_HINTS.any { lowerCombined.contains(it) }
-        return pkgHint || textHint
+        val stopActionHint = actions.any { action ->
+            val label = action.title.lowercase(Locale.ROOT)
+            label.contains("detener") || label.contains("parar") || label.contains("stop")
+        }
+        return pkgHint || (textHint && stopActionHint)
     }
 
     private fun isMessage(pkg: String, category: String?, cfg: IslandSettings): Boolean =

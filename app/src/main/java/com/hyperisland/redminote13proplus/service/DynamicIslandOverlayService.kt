@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Configuration
 import android.graphics.PixelFormat
+import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.hardware.display.DisplayManager
 import android.media.AudioDeviceCallback
@@ -46,6 +47,7 @@ import com.hyperisland.redminote13proplus.state.ActivitySlot
 import com.hyperisland.redminote13proplus.state.ChargingEstimator
 import com.hyperisland.redminote13proplus.state.IslandStateHolder
 import com.hyperisland.redminote13proplus.state.LiveActivityKind
+import com.hyperisland.redminote13proplus.state.PrivacySource
 import com.hyperisland.redminote13proplus.ui.DynamicIslandRoot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -105,6 +107,9 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
     private var cameraCallbackRegistered = false
 
     private val knownBluetoothDeviceIds = mutableSetOf<Int>()
+    /** Cámaras cuyo uso enciende el punto verde (solo la frontal: es la que tapa la Isla). */
+    private val frontCameraIds = mutableSetOf<String>()
+    /** Cámaras frontales ahora mismo no disponibles (en uso o reservadas). */
     private val unavailableCameraIds = mutableSetOf<String>()
 
     /**
@@ -171,13 +176,16 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
      */
     private val cameraAvailabilityCallback = object : CameraManager.AvailabilityCallback() {
         override fun onCameraUnavailable(cameraId: String) {
+            // Ignorar cámaras traseras: antes encendían el punto verde al hacer una foto (5.2).
+            if (frontCameraIds.isNotEmpty() && cameraId !in frontCameraIds) return
             unavailableCameraIds.add(cameraId)
-            syncCameraPrivacyDot()
+            syncPrivacy()
         }
 
         override fun onCameraAvailable(cameraId: String) {
+            if (cameraId !in unavailableCameraIds) return
             unavailableCameraIds.remove(cameraId)
-            syncCameraPrivacyDot()
+            syncPrivacy()
         }
     }
 
@@ -186,10 +194,12 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
      */
     private val audioRecordingCallback = object : AudioManager.AudioRecordingCallback() {
         override fun onRecordingConfigChanged(configs: List<AudioRecordingConfiguration>) {
-            if (!IslandPreferences.settings.value.enablePrivacyDots) return
-            if (configs.isNotEmpty()) {
-                IslandStateHolder.setPrivacyMic(true)
+            if (!IslandPreferences.settings.value.enablePrivacyDots) {
+                IslandStateHolder.setPrivacySource(PrivacySource.MIC_AUDIO, false)
+                return
             }
+            // Antes solo se encendía y nunca se apagaba (el punto quedaba fijo, defecto 5.1).
+            IslandStateHolder.setPrivacySource(PrivacySource.MIC_AUDIO, configs.isNotEmpty())
         }
     }
 
@@ -259,7 +269,7 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         container?.let { view -> runCatching { windowManager?.removeViewImmediate(view) } }
         container = null
         layoutParams = null
-        IslandStateHolder.setPrivacyCamera(false)
+        IslandStateHolder.clearPrivacy()
         if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.STARTED)) {
             lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
             lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_STOP)
@@ -371,11 +381,10 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
                 if (!cfg.enableTimer) IslandStateHolder.clearKind(LiveActivityKind.TIMER)
                 if (!cfg.enableBluetoothBuds) IslandStateHolder.clearKind(LiveActivityKind.EARBUDS)
                 if (!cfg.enablePrivacyDots) {
-                    IslandStateHolder.setPrivacyCamera(false)
-                    IslandStateHolder.setPrivacyMic(false)
+                    IslandStateHolder.clearPrivacy()
                     IslandStateHolder.clearKind(LiveActivityKind.RECORDING)
                 } else {
-                    syncCameraPrivacyDot()
+                    syncPrivacy()
                 }
 
                 val view = container ?: return@collectLatest
@@ -442,6 +451,14 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
 
         cameraManager?.let { cm ->
             unavailableCameraIds.clear()
+            frontCameraIds.clear()
+            runCatching {
+                cm.cameraIdList.forEach { id ->
+                    val facing = cm.getCameraCharacteristics(id)
+                        .get(CameraCharacteristics.LENS_FACING)
+                    if (facing == CameraCharacteristics.LENS_FACING_FRONT) frontCameraIds.add(id)
+                }
+            }.onFailure { Log.w(TAG, "No se pudo enumerar las cámaras", it) }
             runCatching {
                 cm.registerAvailabilityCallback(cameraAvailabilityCallback, mainHandler)
                 cameraCallbackRegistered = true
@@ -476,9 +493,13 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         else -> false
     }
 
-    private fun syncCameraPrivacyDot() {
+    /** Recalcula el punto verde a partir de las cámaras frontales ocupadas. */
+    private fun syncPrivacy() {
         val enabled = IslandPreferences.settings.value.enablePrivacyDots
-        IslandStateHolder.setPrivacyCamera(enabled && unavailableCameraIds.isNotEmpty())
+        IslandStateHolder.setPrivacySource(
+            PrivacySource.CAMERA_FRONT,
+            enabled && unavailableCameraIds.isNotEmpty(),
+        )
     }
 
     private fun handleBatteryUpdate(intent: Intent) {

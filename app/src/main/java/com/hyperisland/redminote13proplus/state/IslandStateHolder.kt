@@ -119,8 +119,21 @@ object IslandStateHolder {
     private val _state = MutableStateFlow(IslandState())
     val state: StateFlow<IslandState> = _state.asStateFlow()
 
+    /** Fuentes de privacidad activas (cada una con su dueño; ver [PrivacySignals]). */
+    private val privacySources = java.util.concurrent.CopyOnWriteArraySet<PrivacySource>()
+
+    /**
+     * Estado previo al aviso transitorio. Guarda también el [IslandMode] para que al restaurar no se
+     * pierda la expansión (defecto 5.5 de `docs/PLAN-E1.md`).
+     */
+    private data class TransientSnapshot(
+        val primary: ActivitySlot?,
+        val secondary: ActivitySlot?,
+        val mode: IslandMode,
+    )
+
     @Volatile
-    private var snapshotBeforeTransient: Pair<ActivitySlot?, ActivitySlot?>? = null
+    private var snapshotBeforeTransient: TransientSnapshot? = null
 
     fun update(transform: (IslandState) -> IslandState) = _state.update(transform)
 
@@ -169,7 +182,9 @@ object IslandStateHolder {
         if (savedSnapshot != null && slot.kind != LiveActivityKind.CALL &&
             (_state.value.primaryKind == LiveActivityKind.NOTIFICATION || _state.value.primaryKind == LiveActivityKind.EARBUDS)
         ) {
-            snapshotBeforeTransient = mergeIntoSlots(savedSnapshot.first, savedSnapshot.second, slot, allowDualSplit)
+            val (nextPrimary, nextSecondary) =
+                mergeIntoSlots(savedSnapshot.primary, savedSnapshot.secondary, slot, allowDualSplit)
+            snapshotBeforeTransient = savedSnapshot.copy(primary = nextPrimary, secondary = nextSecondary)
             return
         }
 
@@ -238,7 +253,7 @@ object IslandStateHolder {
         val current = _state.value
         if (current.primaryKind == LiveActivityKind.CALL) return
         if (snapshotBeforeTransient == null) {
-            snapshotBeforeTransient = current.primary to current.secondary
+            snapshotBeforeTransient = TransientSnapshot(current.primary, current.secondary, current.mode)
         }
         scheduler.cancel(transientToken)
         update { cur ->
@@ -258,12 +273,16 @@ object IslandStateHolder {
             if (cur.primaryKind != LiveActivityKind.NOTIFICATION && cur.primaryKind != LiveActivityKind.EARBUDS) {
                 return@update cur
             }
-            val prevPrimary = previous?.first
-            val prevSecondary = previous?.second
+            val prevPrimary = previous?.primary
+            val restoredMode = when {
+                prevPrimary == null -> IslandMode.IDLE
+                previous?.mode == IslandMode.EXPANDED -> IslandMode.EXPANDED
+                else -> IslandMode.COMPACT
+            }
             cur.copy(
-                mode = if (prevPrimary != null) IslandMode.COMPACT else IslandMode.IDLE,
+                mode = restoredMode,
                 primary = prevPrimary,
-                secondary = prevSecondary,
+                secondary = previous?.secondary,
             )
         }
     }
@@ -274,23 +293,24 @@ object IslandStateHolder {
     }
 
     /** Elimina la actividad asociada a una notificación retirada (primaria, secundaria o en snapshot). */
+    @Suppress("UNUSED_PARAMETER")
     fun clearActivity(notificationKey: String?, packageName: String) {
         // Limpiar también del snapshot pendiente si existiera
-        snapshotBeforeTransient?.let { (snapPrimary, snapSecondary) ->
-            val pRemoved = snapPrimary != null && matchesKey(snapPrimary, notificationKey, packageName)
-            val sRemoved = snapSecondary != null && matchesKey(snapSecondary, notificationKey, packageName)
+        snapshotBeforeTransient?.let { snap ->
+            val pRemoved = snap.primary != null && matchesKey(snap.primary, notificationKey)
+            val sRemoved = snap.secondary != null && matchesKey(snap.secondary, notificationKey)
             if (pRemoved || sRemoved) {
                 snapshotBeforeTransient = when {
-                    pRemoved && sRemoved -> null to null
-                    pRemoved -> snapSecondary to null
-                    else -> snapPrimary to null
+                    pRemoved && sRemoved -> null
+                    pRemoved -> snap.copy(primary = snap.secondary, secondary = null)
+                    else -> snap.copy(secondary = null)
                 }
             }
         }
 
         update { cur ->
-            val pMatches = cur.primary != null && matchesKey(cur.primary, notificationKey, packageName)
-            val sMatches = cur.secondary != null && matchesKey(cur.secondary, notificationKey, packageName)
+            val pMatches = cur.primary != null && matchesKey(cur.primary, notificationKey)
+            val sMatches = cur.secondary != null && matchesKey(cur.secondary, notificationKey)
             if (!pMatches && !sMatches) return@update cur
 
             when {
@@ -308,20 +328,26 @@ object IslandStateHolder {
         }
     }
 
-    private fun matchesKey(slot: ActivitySlot, notificationKey: String?, packageName: String): Boolean =
-        (notificationKey != null && slot.notificationKey == notificationKey) ||
-            (slot.notificationKey == null && packageName.isNotBlank() && slot.packageName == packageName)
+    /**
+     * Empareja SOLO por clave de notificación.
+     *
+     * El respaldo anterior por `packageName` borraba actividades que no provenían de esa
+     * notificación: retirar cualquier aviso de `com.miui.securitycenter` apagaba la tarjeta de
+     * carga, y uno de Spotify podía apagar la música (defecto 5.4 de `docs/PLAN-E1.md`).
+     */
+    private fun matchesKey(slot: ActivitySlot, notificationKey: String?): Boolean =
+        notificationKey != null && slot.notificationKey == notificationKey
 
     /** Elimina cualquier actividad activa de un tipo específico (p. ej. al desactivar un módulo). */
     fun clearKind(kind: LiveActivityKind) {
-        snapshotBeforeTransient?.let { (snapPrimary, snapSecondary) ->
-            val pMatch = snapPrimary?.kind == kind
-            val sMatch = snapSecondary?.kind == kind
+        snapshotBeforeTransient?.let { snap ->
+            val pMatch = snap.primary?.kind == kind
+            val sMatch = snap.secondary?.kind == kind
             if (pMatch || sMatch) {
                 snapshotBeforeTransient = when {
-                    pMatch && sMatch -> null to null
-                    pMatch -> snapSecondary to null
-                    else -> snapPrimary to null
+                    pMatch && sMatch -> null
+                    pMatch -> snap.copy(primary = snap.secondary, secondary = null)
+                    else -> snap.copy(secondary = null)
                 }
             }
         }
@@ -399,10 +425,33 @@ object IslandStateHolder {
         }
     }
 
-    /** Indicadores de privacidad locales: cámara (CameraManager) y micrófono (grabación/llamada). */
-    fun setPrivacyCamera(active: Boolean) = update { it.copy(privacyCameraActive = active) }
+    /**
+     * Enciende/apaga la ranura de una fuente de privacidad y recalcula el indicador.
+     * Varias fuentes pueden estar activas a la vez sin pisarse.
+     */
+    fun setPrivacySource(source: PrivacySource, active: Boolean) {
+        val next = PrivacySignals.apply(privacySources.toSet(), source, active)
+        privacySources.clear()
+        privacySources.addAll(next)
+        update {
+            it.copy(
+                privacyCameraActive = PrivacySignals.isCameraActive(next),
+                privacyMicActive = PrivacySignals.isMicActive(next),
+            )
+        }
+    }
 
-    fun setPrivacyMic(active: Boolean) = update { it.copy(privacyMicActive = active) }
+    /** Indicador de cámara (fuente: cámara frontal en uso). */
+    fun setPrivacyCamera(active: Boolean) = setPrivacySource(PrivacySource.CAMERA_FRONT, active)
+
+    /** Indicador de micrófono (fuente: grabación de audio del sistema). */
+    fun setPrivacyMic(active: Boolean) = setPrivacySource(PrivacySource.MIC_AUDIO, active)
+
+    /** Apaga todas las fuentes (módulo desactivado o servicio destruido). */
+    fun clearPrivacy() {
+        privacySources.clear()
+        update { it.copy(privacyCameraActive = false, privacyMicActive = false) }
+    }
 
     /** Secuencia Face ID / Huella: escaneo → verificado → estado anterior. */
     fun playUnlockAnimation(style: UnlockAnimStyle) {
@@ -422,6 +471,7 @@ object IslandStateHolder {
         scheduler.cancel(unlockToken)
         scheduler.cancel(transientToken)
         snapshotBeforeTransient = null
+        privacySources.clear()
         _state.value = IslandState()
     }
 }
