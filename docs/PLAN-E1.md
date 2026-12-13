@@ -312,3 +312,37 @@ SystemUI.
    primer build de E1, para que lo rellenes mientras lo pruebas.
 
 Sin tu autorización no escribo código: solo he leído el repositorio y añadido este documento.
+
+---
+
+## 13. Estado de ejecución (evidencia, no promesas)
+
+Actualizado 2026-12-13. Cada fila se apoya en un run de CI concreto; **ninguna** en un dispositivo.
+
+| Fase | Estado | Evidencia |
+| --- | --- | --- |
+| E1.1 Privacidad y borrado | ✅ Hecho | run `49157615048` (verde): `testDebugUnitTest` SUCCESS con `PrivacySignalsTest` (7 casos) |
+| E1.4a Diagnóstico visible | ✅ Hecho | `overlay/OverlayDiagnostics.kt` + sección «7. Diagnóstico» en `SetupScreen`; run `49157615048` |
+| E1.2 Servicio persistente (decisión 6.1) | ✅ Hecho | `service/IslandForegroundService.kt`; `lintDebug` SUCCESS en `49157615048` |
+| Objetivo 2 (biometría honesta) | ✅ Hecho | `biometric/UnlockMethodResolver.kt` + `UnlockMethodResolverTest` (7 casos) |
+| E1.2 Calibración automática del cutout | ⬜ Pendiente | — |
+| E1.3 Presupuesto de animación / `DisplayListener` | ⬜ Pendiente | — |
+| E1.4b Estado por parámetro + capturas de la Isla real | ⬜ Pendiente | — |
+| E1.5 Versionado por run + cierre | ⬜ Pendiente | — |
+
+### Correcciones verificadas por test (no por pantalla)
+
+| Defecto | Test que lo fija |
+| --- | --- |
+| 5.1 punto de micrófono eterno | `micStaysOnWhileAnySourceIsActiveAndTurnsOffAtTheEnd` |
+| 5.2 cámara trasera | `privacySignalsAreIndependentAndDerivedFromOwners` + filtro `LENS_FACING_FRONT` en el servicio |
+| 5.3 «Grabando» por texto | heurística en `IslandNotificationListener.isRecordingNotification` (paquete **o** texto + acción de parar) |
+| 5.4 borrado por paquete | `removingUnrelatedNotificationDoesNotKillChargingCard` |
+| 5.5 pérdida del modo expandido | `transientNotificationRestoresExpandedMode` |
+
+### Estado del APK
+
+`Signing mode: ephemeral-private-rsa4096` (run `49157615048`). El gate añadido al workflow
+**no publica** el APK con clave efímera: el build produce y verifica el APK, pero solo se commitea
+`releases/BUILD_VERIFICATION.txt`. Para publicar hacen falta los 4 secrets `HYPERISLAND_KEYSTORE_*`
+(ver `docs/FIRMA-APK.md`).

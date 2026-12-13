@@ -508,6 +508,8 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         }
         knownBluetoothDeviceIds.clear()
         unavailableCameraIds.clear()
+        frontCameraIds.clear()
+        IslandStateHolder.clearPrivacy()
     }
 
     private fun isBluetoothHeadset(device: AudioDeviceInfo): Boolean = when (device.type) {
