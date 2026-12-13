@@ -29,7 +29,7 @@ import com.hyperisland.redminote13proplus.ui.PermissionStatus
 import com.hyperisland.redminote13proplus.ui.SetupScreen
 
 /**
- * Pantalla principal de HyperIsland Pro+.
+ * Pantalla principal de iOSKK.
  * Muestra el estado real de los permisos del sistema, enlaces directos a Ajustes de Android/HyperOS
  * y el editor en tiempo real de posición, tamaño, apariencia y actividades en vivo.
  */

@@ -2,4 +2,5 @@
 <resources>
     <color name="hyper_background">#FF090A0E</color>
     <color name="ic_launcher_background">#FF000000</color>
+    <color name="splash_background">#FF000000</color>
 </resources>

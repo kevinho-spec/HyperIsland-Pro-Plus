@@ -1,5 +1,6 @@
 package com.hyperisland.redminote13proplus.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -28,12 +30,18 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.hyperisland.redminote13proplus.R
 import com.hyperisland.redminote13proplus.config.IslandPreferences
 import com.hyperisland.redminote13proplus.overlay.OverlayDiagnostics
 import com.hyperisland.redminote13proplus.config.IslandSettings
@@ -64,6 +72,7 @@ private val Accent = Color(0xFF38BDF8)
 private val Success = Color(0xFF30D158)
 private val Warning = Color(0xFFFF9F0A)
 private val Muted = Color(0xFF9CA3AF)
+private val TextPrimary = Color(0xFFF2F4F8)
 
 @Composable
 fun SetupScreen(
@@ -82,6 +91,13 @@ fun SetupScreen(
 ) {
     val cfg by IslandPreferences.settings.collectAsState()
     val diagnostics by OverlayDiagnostics.state.collectAsState()
+    val context = LocalContext.current
+    val versionLabel = remember {
+        runCatching {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            "${info.versionName} (${info.longVersionCode})"
+        }.getOrDefault("1.0.2")
+    }
 
     MaterialTheme(
         colorScheme = darkColorScheme(
@@ -101,7 +117,7 @@ fun SetupScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(
-                text = "HyperIsland Pro+",
+                text = "iOSKK",
                 color = Color.White,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
@@ -333,6 +349,42 @@ fun SetupScreen(
                         (if (permissions.postNotifications) "sí" else "no (el servicio persistente no mostrará su aviso)"),
                     color = Muted,
                     fontSize = 11.sp,
+                )
+            }
+
+            SectionCard(title = stringResource(R.string.about_title)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painter = painterResource(R.drawable.ioskk_logo),
+                        contentDescription = "Logotipo de iOSKK",
+                        modifier = Modifier
+                            .size(76.dp)
+                            .clip(RoundedCornerShape(18.dp)),
+                    )
+                    Spacer(Modifier.width(14.dp))
+                    Column {
+                        Text("iOSKK", color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Versión $versionLabel", color = Muted, fontSize = 11.sp)
+                        Text(
+                            "com.hyperisland.redminote13proplus",
+                            color = Muted,
+                            fontSize = 10.sp,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.about_privacy),
+                    color = Muted,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                )
+                Text(
+                    text = "Diseño e ingeniería originales. Logotipo del propietario del proyecto. " +
+                        "Sin dependencias de terceros con acceso a red.",
+                    color = Muted,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
                 )
             }
 

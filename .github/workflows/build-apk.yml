@@ -141,7 +141,12 @@ jobs:
           }
 
           run_step "./gradlew clean assembleDebug" ./gradlew --no-daemon clean assembleDebug
-          run_step "./gradlew testDebugUnitTest (lógica de estado)" ./gradlew --no-daemon testDebugUnitTest --tests "com.hyperisland.redminote13proplus.IslandStateHolderTest"
+          # Las tres clases JVM se ejecutan de verdad. Antes solo se filtraba IslandStateHolderTest
+          # y PrivacySignalsTest / UnlockMethodResolverTest se compilaban sin llegar a correr.
+          run_step "./gradlew testDebugUnitTest (estado, privacidad, biometría)" ./gradlew --no-daemon testDebugUnitTest \
+            --tests "com.hyperisland.redminote13proplus.IslandStateHolderTest" \
+            --tests "com.hyperisland.redminote13proplus.PrivacySignalsTest" \
+            --tests "com.hyperisland.redminote13proplus.UnlockMethodResolverTest"
           run_step "./gradlew lintDebug" ./gradlew --no-daemon lintDebug
           run_soft_step "./gradlew testDebugUnitTest (capturas Roborazzi)" ./gradlew --no-daemon testDebugUnitTest --tests "com.hyperisland.redminote13proplus.screenshot.*"
           run_step "./gradlew clean assembleRelease" ./gradlew --no-daemon clean assembleRelease
@@ -167,6 +172,24 @@ jobs:
             "$ALIGNED_APK"
           mv "$SIGNED_APK" "$APK"
           rm -f "$ALIGNED_APK" "$SIGNED_APK.idsig"
+
+      - name: Privacy gate (el APK no puede pedir INTERNET)
+        if: success()
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          BADGING="$("$BUILD_TOOLS/aapt2" dump badging "$APK")"
+          echo "$BADGING" | grep -E "^uses-permission" || true
+          if echo "$BADGING" | grep -q "android.permission.INTERNET"; then
+            echo "::error::El APK declara android.permission.INTERNET. iOSKK debe funcionar 100% en local."
+            exit 1
+          fi
+          for p in CAMERA RECORD_AUDIO QUERY_ALL_PACKAGES; do
+            if echo "$BADGING" | grep -q "android.permission.$p"; then
+              echo "::error::El APK declara android.permission.$p, que iOSKK no necesita."
+              exit 1
+            fi
+          done
+          echo "Gate de privacidad OK: sin INTERNET, sin CAMERA, sin RECORD_AUDIO, sin QUERY_ALL_PACKAGES."
 
       - name: Verify signed release APK (aapt2, apksigner, zipalign, unzip, sha256)
         if: success()

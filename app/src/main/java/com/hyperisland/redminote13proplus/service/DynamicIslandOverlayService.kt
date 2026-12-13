@@ -239,7 +239,7 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         registerDeviceCallbacks()
         observeSettings()
         isRunning = true
-        Log.i(TAG, "HyperIsland Pro+ activo (API ${Build.VERSION.SDK_INT}, ${Build.MODEL})")
+        Log.i(TAG, "iOSKK activo (API ${Build.VERSION.SDK_INT}, ${Build.MODEL})")
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -348,7 +348,7 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             x = (cfg.offsetXDp * density).toInt()
             y = (cfg.offsetYDp * density).toInt()
-            title = "HyperIslandProPlus"
+            title = "iOSKK"
             // Permite dibujar dentro del recorte superior de la cámara frontal (API 30+).
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             applyRefreshRate(this, cfg)

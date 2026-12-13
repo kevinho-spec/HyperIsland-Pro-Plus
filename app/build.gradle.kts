@@ -39,11 +39,10 @@ android {
         // de compatibilidad que no se pueden probar. Cubre HyperOS 1/2/3.
         minSdk = 34
         targetSdk = 36
-        // Cada build de CI sube el versionCode (GITHUB_RUN_NUMBER). Sin esto, dos builds distintos
-        // comparten versionCode y Android no deja instalar el segundo como actualización.
-        // Fallback local: 5 (último publicado con la numeración manual).
-        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 5
-        versionName = "4.1.0-e1"
+        // iOSKK 1.0.2. Numeración manual y explícita: la anterior publicada era la 16, así que esta
+        // entra como actualización normal (misma clave de firma). Se sube a mano en cada entrega.
+        versionCode = 17
+        versionName = "1.0.2"
     }
 
     signingConfigs {

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.HyperIsland" parent="android:Theme.Material.NoActionBar">
+    <!--
+        Splash de Android 12+: fondo negro (identidad iOSKK) y el símbolo del logotipo como icono.
+        Los atributos windowSplashScreen* existen desde API 31 y minSdk es 34, así que no hace
+        falta carpeta values-v31 ni ninguna dependencia nueva.
+    -->
+    <style name="Theme.iOSKK" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/hyper_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ioskk_mark</item>
     </style>
 </resources>

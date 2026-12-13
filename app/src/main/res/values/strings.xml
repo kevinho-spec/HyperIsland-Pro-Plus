@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">HyperIsland Pro+</string>
-    <string name="service_label">HyperIsland Pro+ · Isla Dinámica</string>
-    <string name="accessibility_description">Muestra la Isla Dinámica estilo iOS sobre la cámara frontal del Redmi Note 13 Pro+ 5G (HyperOS 3 / Android 16). No lee texto, contraseñas ni el contenido de la pantalla (canRetrieveWindowContent=false): solo utiliza la superposición de accesibilidad para posicionarse sobre el recorte de cámara.</string>
-    <string name="accessibility_summary">Isla Dinámica flotante sobre la cámara frontal</string>
-    <string name="notification_listener_label">HyperIsland Pro+ · Actividades en vivo</string>
-    <string name="persistent_service_text">Isla activa en segundo plano</string>
+    <string name="app_name">iOSKK</string>
+    <string name="service_label">iOSKK · Isla Dinámica</string>
+    <string name="accessibility_description">Dibuja la isla de iOSKK sobre la cámara frontal. No lee texto, contraseñas ni el contenido de la pantalla (canRetrieveWindowContent=false): solo utiliza la superposición de accesibilidad para posicionarse sobre el recorte de cámara. Todo el procesamiento es local.</string>
+    <string name="accessibility_summary">Isla flotante sobre la cámara frontal</string>
+    <string name="notification_listener_label">iOSKK · Actividades en vivo</string>
+    <string name="persistent_service_text">iOSKK activo en segundo plano</string>
     <string name="persistent_service_stop">Detener</string>
     <string name="persistent_service_channel">Servicio persistente</string>
-    <string name="persistent_service_channel_desc">Mantiene la Isla disponible en segundo plano. Puedes detenerlo aquí o desde la app.</string>
+    <string name="persistent_service_channel_desc">Mantiene iOSKK disponible en segundo plano. Puedes detenerlo aquí o desde la app.</string>
+    <string name="about_title">Acerca de iOSKK</string>
+    <string name="about_privacy">iOSKK funciona por completo en tu teléfono: no pide permiso de Internet, no tiene analíticas, publicidad ni cuentas, y ninguna información sale del dispositivo.</string>
 </resources>
