@@ -8,6 +8,8 @@ pluginManagement {
             }
         }
         mavenCentral()
+        // Espejo público de Maven Central (Google): evita los 429 de repo.maven.apache.org
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         gradlePluginPortal()
     }
 }
@@ -17,6 +19,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
     }
 }
 

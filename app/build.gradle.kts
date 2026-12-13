@@ -139,4 +139,10 @@ dependencies {
 tasks.withType<Test>().configureEach {
     systemProperty("roborazzi.test.record", "true")
     systemProperty("robolectric.graphicsMode", "NATIVE")
+    // Los jars android-all de Robolectric se bajan en tiempo de test: por el espejo, no por
+    // repo.maven.apache.org (429 visto en CI).
+    systemProperty(
+        "robolectric.dependency.repo.url",
+        "https://maven-central.storage-download.googleapis.com/maven2",
+    )
 }
