@@ -22,7 +22,11 @@ object IslandDefaults {
     const val HAPTIC_FEEDBACK: Boolean = true
     const val SHOW_ON_LOCKSCREEN: Boolean = true
     const val HIDE_IN_LANDSCAPE: Boolean = true
-    val UNLOCK_STYLE: UnlockAnimStyle = UnlockAnimStyle.FACE_ID
+    // AUTO: se resuelve con las capacidades reales del dispositivo (huella en este Redmi).
+    val UNLOCK_STYLE: UnlockAnimStyle = UnlockAnimStyle.AUTO
+
+    // Servicio en primer plano: apagado hasta que el usuario lo active explícitamente.
+    const val PERSISTENT_SERVICE: Boolean = false
 
     // Física spring de Jetpack Compose (estilo Apple)
     const val SPRING_STIFFNESS: Float = 450f

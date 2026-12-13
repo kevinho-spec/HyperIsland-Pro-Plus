@@ -1,21 +1,28 @@
 package com.hyperisland.redminote13proplus
 
+import android.Manifest
 import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import com.hyperisland.redminote13proplus.biometric.BiometricCapabilities
+import com.hyperisland.redminote13proplus.biometric.UnlockMethodResolver
 import com.hyperisland.redminote13proplus.config.IslandPreferences
 import com.hyperisland.redminote13proplus.service.DynamicIslandOverlayService
+import com.hyperisland.redminote13proplus.service.IslandForegroundService
 import com.hyperisland.redminote13proplus.service.IslandNotificationListener
 import com.hyperisland.redminote13proplus.state.IslandStateHolder
 import com.hyperisland.redminote13proplus.ui.PermissionStatus
@@ -30,17 +37,35 @@ class MainActivity : ComponentActivity() {
 
     private var permissionStatus by mutableStateOf(PermissionStatus())
 
+    /** Si el usuario concede POST_NOTIFICATIONS, arrancamos el servicio persistente que pidió. */
+    private val notificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) IslandForegroundService.start(this)
+        refreshPermissions()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         IslandPreferences.load(this)
+
+        // Servicio persistente: se arranca desde primer plano (la Activity) si el usuario lo dejó activo.
+        if (IslandPreferences.settings.value.persistentServiceEnabled) {
+            startPersistentServiceIfPermitted()
+        }
 
         setContent {
             SetupScreen(
                 permissions = permissionStatus,
                 onUpdateSettings = { transform -> IslandPreferences.update(this, transform) },
                 onResetDefaults = { IslandPreferences.resetToDefaults(this) },
-                onPreviewUnlock = { style -> IslandStateHolder.playUnlockAnimation(style) },
+                onPreviewUnlock = { style ->
+                    IslandStateHolder.playUnlockAnimation(
+                        UnlockMethodResolver.resolve(style, currentBiometricCapabilities()),
+                    )
+                },
+                onTogglePersistentService = ::setPersistentService,
                 onOpenOverlaySettings = ::openOverlaySettings,
                 onOpenAccessibilitySettings = ::openAccessibilitySettings,
                 onOpenNotificationAccess = ::openNotificationAccess,
@@ -68,6 +93,12 @@ class MainActivity : ComponentActivity() {
                 .contains(packageName),
             serviceRunning = DynamicIslandOverlayService.isRunning,
             listenerConnected = IslandNotificationListener.isConnected,
+            persistentService = IslandForegroundService.isRunning,
+            postNotifications = hasNotificationPermission(),
+            biometricSummary = UnlockMethodResolver.describe(
+                IslandPreferences.settings.value.unlockStyle,
+                currentBiometricCapabilities(),
+            ),
             deviceLabel = "${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
         )
     }
@@ -139,6 +170,40 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    // ------------------------------------------------------------------ servicio persistente
+
+    private fun setPersistentService(enabled: Boolean) {
+        IslandPreferences.update(this) { it.copy(persistentServiceEnabled = enabled) }
+        if (enabled) {
+            startPersistentServiceIfPermitted()
+        } else {
+            IslandForegroundService.stop(this)
+        }
+        refreshPermissions()
+    }
+
+    private fun startPersistentServiceIfPermitted() {
+        if (hasNotificationPermission()) {
+            IslandForegroundService.start(this)
+        } else {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    private fun hasNotificationPermission(): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED
+        } else {
+            true
+        }
+
+    private fun currentBiometricCapabilities(): BiometricCapabilities = BiometricCapabilities(
+        hasFingerprint = packageManager.hasSystemFeature(PackageManager.FEATURE_FINGERPRINT),
+        hasFace = packageManager.hasSystemFeature(PackageManager.FEATURE_FACE),
+        deviceSecure = getSystemService(android.app.KeyguardManager::class.java)?.isDeviceSecure == true,
+    )
 
     private fun startActivitySafely(intent: Intent): Boolean =
         runCatching { startActivity(intent) }.isSuccess

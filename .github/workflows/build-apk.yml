@@ -217,6 +217,10 @@ jobs:
       - name: Sync verified APK & build report to working branch
         if: always() && startsWith(github.ref, 'refs/heads/arena/')
         run: |
+          REPORT="releases/BUILD_VERIFICATION.txt"
+          mkdir -p releases
+          touch "$REPORT"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 

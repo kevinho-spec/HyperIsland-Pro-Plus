@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.IntentFilter
 import android.content.res.Configuration
 import android.graphics.PixelFormat
@@ -40,9 +41,12 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.hyperisland.redminote13proplus.biometric.BiometricCapabilities
+import com.hyperisland.redminote13proplus.biometric.UnlockMethodResolver
 import com.hyperisland.redminote13proplus.config.IslandPreferences
 import com.hyperisland.redminote13proplus.config.IslandSettings
 import com.hyperisland.redminote13proplus.config.UnlockAnimStyle
+import com.hyperisland.redminote13proplus.overlay.OverlayDiagnostics
 import com.hyperisland.redminote13proplus.state.ActivitySlot
 import com.hyperisland.redminote13proplus.state.ChargingEstimator
 import com.hyperisland.redminote13proplus.state.IslandStateHolder
@@ -100,6 +104,8 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
     private var cameraManager: CameraManager? = null
     private var container: IslandWindowContainer? = null
     private var layoutParams: WindowManager.LayoutParams? = null
+    /** Capacidades biométricas declaradas por el sistema (no dicen qué método se usó). */
+    private var biometricCaps = BiometricCapabilities()
 
     private var receiverRegistered = false
     private var audioCallbackRegistered = false
@@ -120,9 +126,11 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
                 Intent.ACTION_USER_PRESENT -> {
+                    // Android no revela qué biometría desbloqueó: se usa la capacidad detectada.
                     val style = IslandPreferences.settings.value.unlockStyle
-                    if (style != UnlockAnimStyle.OFF) {
-                        IslandStateHolder.playUnlockAnimation(style)
+                    val effective = UnlockMethodResolver.resolve(style, biometricCaps)
+                    if (effective != UnlockAnimStyle.OFF) {
+                        IslandStateHolder.playUnlockAnimation(effective)
                     }
                     refreshVisibility()
                 }
@@ -223,7 +231,10 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
 
+        biometricCaps = resolveBiometricCapabilities()
+
         attachIslandWindow()
+        publishGeometryDiagnostics()
         registerSystemReceiver()
         registerDeviceCallbacks()
         observeSettings()
@@ -241,6 +252,7 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        publishGeometryDiagnostics()
         refreshVisibility()
     }
 
@@ -269,6 +281,7 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         container?.let { view -> runCatching { windowManager?.removeViewImmediate(view) } }
         container = null
         layoutParams = null
+        OverlayDiagnostics.update { it.copy(windowAttached = false) }
         IslandStateHolder.clearPrivacy()
         if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.STARTED)) {
             lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
@@ -306,9 +319,16 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
             wm.addView(root, params)
             container = root
             layoutParams = params
+            OverlayDiagnostics.update { it.copy(windowAttached = true, lastError = null) }
             refreshVisibility()
         } catch (t: Throwable) {
             Log.e(TAG, "No se pudo añadir la ventana TYPE_ACCESSIBILITY_OVERLAY", t)
+            OverlayDiagnostics.update {
+                it.copy(
+                    windowAttached = false,
+                    lastError = t.javaClass.simpleName + ": " + (t.message ?: "sin detalle"),
+                )
+            }
         }
     }
 
@@ -346,6 +366,7 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         if (!cfg.force120Hz) {
             params.preferredDisplayModeId = 0
             params.preferredRefreshRate = 0f
+            OverlayDiagnostics.update { it.copy(refreshRateHz = 0f, displayModeId = 0) }
             return
         }
         val bestMode = runCatching {
@@ -367,6 +388,12 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         } else {
             params.preferredDisplayModeId = 0
             params.preferredRefreshRate = 0f
+        }
+        OverlayDiagnostics.update {
+            it.copy(
+                refreshRateHz = params.preferredRefreshRate,
+                displayModeId = params.preferredDisplayModeId,
+            )
         }
     }
 
@@ -526,6 +553,36 @@ class DynamicIslandOverlayService : AccessibilityService(), LifecycleOwner, Save
         val bm = getSystemService(Context.BATTERY_SERVICE) as? BatteryManager ?: return 0f
         val rawCurrent = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
         return ChargingEstimator.estimateWatts(rawCurrent, voltageMv)
+    }
+
+    private fun resolveBiometricCapabilities(): BiometricCapabilities = BiometricCapabilities(
+        hasFingerprint = packageManager.hasSystemFeature(PackageManager.FEATURE_FINGERPRINT),
+        hasFace = packageManager.hasSystemFeature(PackageManager.FEATURE_FACE),
+        deviceSecure = keyguardManager?.isDeviceSecure == true,
+    )
+
+    /** Publica la geometría real de pantalla y el recorte de cámara para la pantalla de ajustes. */
+    private fun publishGeometryDiagnostics() {
+        val wm = windowManager ?: return
+        val metrics = runCatching { wm.currentWindowMetrics }.getOrNull() ?: return
+        val bounds = metrics.bounds
+        val density = resources.displayMetrics.density
+        val cutout = runCatching { metrics.windowInsets.displayCutout }.getOrNull()
+        val cutoutSummary = if (cutout == null) {
+            "sin recorte detectado"
+        } else {
+            val rects = cutout.boundingRects.joinToString(" · ") { rect ->
+                "[" + rect.left + "," + rect.top + " " + rect.width() + "x" + rect.height() + "]"
+            }
+            "recorte: " + rects.ifBlank { "vacío" }
+        }
+        OverlayDiagnostics.update {
+            it.copy(
+                screenSummary = bounds.width().toString() + "x" + bounds.height() +
+                    " px · densidad " + density,
+                cutoutSummary = cutoutSummary,
+            )
+        }
     }
 
     // ------------------------------------------------------------------ acciones

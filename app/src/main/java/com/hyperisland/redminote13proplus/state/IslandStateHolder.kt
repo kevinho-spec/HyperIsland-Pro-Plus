@@ -455,7 +455,8 @@ object IslandStateHolder {
 
     /** Secuencia Face ID / Huella: escaneo → verificado → estado anterior. */
     fun playUnlockAnimation(style: UnlockAnimStyle) {
-        if (style == UnlockAnimStyle.OFF) return
+        // AUTO necesita las capacidades del dispositivo: se resuelve antes de llamar aquí.
+        if (style == UnlockAnimStyle.OFF || style == UnlockAnimStyle.AUTO) return
         scheduler.cancel(unlockToken)
         update { it.copy(unlockStyleActive = style, unlockPhase = UnlockPhase.SCANNING) }
         scheduler.postDelayed(unlockToken, UNLOCK_SCAN_MS) {

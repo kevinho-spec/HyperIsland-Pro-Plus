@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyperisland.redminote13proplus.config.IslandPreferences
+import com.hyperisland.redminote13proplus.overlay.OverlayDiagnostics
 import com.hyperisland.redminote13proplus.config.IslandSettings
 import com.hyperisland.redminote13proplus.config.UnlockAnimStyle
 import kotlin.math.roundToInt
@@ -46,6 +47,11 @@ data class PermissionStatus(
     val notificationListener: Boolean = false,
     val serviceRunning: Boolean = false,
     val listenerConnected: Boolean = false,
+    /** Servicio en primer plano activo (decisión 6.1). */
+    val persistentService: Boolean = false,
+    val postNotifications: Boolean = false,
+    /** Qué animación de desbloqueo se mostrará realmente (resuelta con capacidades reales). */
+    val biometricSummary: String = "",
     val deviceLabel: String = "",
 ) {
     val coreGranted: Boolean get() = accessibility && notificationListener
@@ -65,6 +71,7 @@ fun SetupScreen(
     onUpdateSettings: ((IslandSettings) -> IslandSettings) -> Unit,
     onResetDefaults: () -> Unit,
     onPreviewUnlock: (UnlockAnimStyle) -> Unit,
+    onTogglePersistentService: (Boolean) -> Unit,
     onOpenOverlaySettings: () -> Unit,
     onOpenAccessibilitySettings: () -> Unit,
     onOpenNotificationAccess: () -> Unit,
@@ -74,6 +81,7 @@ fun SetupScreen(
     onRefresh: () -> Unit,
 ) {
     val cfg by IslandPreferences.settings.collectAsState()
+    val diagnostics by OverlayDiagnostics.state.collectAsState()
 
     MaterialTheme(
         colorScheme = darkColorScheme(
@@ -147,6 +155,13 @@ fun SetupScreen(
                     SecondaryButton(label = "Batería sin restr.", modifier = Modifier.weight(1f), onClick = onOpenBatterySettings)
                     SecondaryButton(label = "Comprobar estado", modifier = Modifier.weight(1f), onClick = onRefresh)
                 }
+                SettingSwitch(
+                    title = "Servicio persistente (opcional)",
+                    subtitle = "Mantiene la Isla viva en segundo plano con una notificación fija que puedes detener. " +
+                        "No hace trabajo en segundo plano: sin wakelocks ni temporizadores.",
+                    checked = cfg.persistentServiceEnabled,
+                    onCheckedChange = onTogglePersistentService,
+                )
             }
 
             SectionCard(title = "2. Editor de posición y tamaño (en tiempo real)") {
@@ -215,6 +230,10 @@ fun SetupScreen(
 
             SectionCard(title = "4. Animación de desbloqueo estilo Apple") {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ChoiceChip("Auto", cfg.unlockStyle == UnlockAnimStyle.AUTO, Modifier.weight(1f)) {
+                        onUpdateSettings { it.copy(unlockStyle = UnlockAnimStyle.AUTO) }
+                        onPreviewUnlock(UnlockAnimStyle.AUTO)
+                    }
                     ChoiceChip("Face ID", cfg.unlockStyle == UnlockAnimStyle.FACE_ID, Modifier.weight(1f)) {
                         onUpdateSettings { it.copy(unlockStyle = UnlockAnimStyle.FACE_ID) }
                         onPreviewUnlock(UnlockAnimStyle.FACE_ID)
@@ -223,12 +242,21 @@ fun SetupScreen(
                         onUpdateSettings { it.copy(unlockStyle = UnlockAnimStyle.FINGERPRINT) }
                         onPreviewUnlock(UnlockAnimStyle.FINGERPRINT)
                     }
-                    ChoiceChip("Desactivada", cfg.unlockStyle == UnlockAnimStyle.OFF, Modifier.weight(1f)) {
+                    ChoiceChip("Off", cfg.unlockStyle == UnlockAnimStyle.OFF, Modifier.weight(1f)) {
                         onUpdateSettings { it.copy(unlockStyle = UnlockAnimStyle.OFF) }
                     }
                 }
+                if (permissions.biometricSummary.isNotBlank()) {
+                    Text(
+                        text = permissions.biometricSummary,
+                        color = Accent,
+                        fontSize = 11.sp,
+                    )
+                }
                 Text(
-                    text = "Limitación de Android: el sistema no revela mediante APIs públicas si desbloqueaste con rostro, huella óptica o PIN. Esta opción elige explícitamente qué animación reproducir al desbloquear.",
+                    text = "Limitación real de Android: el sistema NO revela si desbloqueaste con rostro, huella o PIN. " +
+                        "HyperIsland detecta qué biometría existe en el equipo y reproduce una única animación coherente; " +
+                        "no simula información que el sistema no proporciona.",
                     color = Muted,
                     fontSize = 11.sp,
                 )
@@ -273,6 +301,38 @@ fun SetupScreen(
                     color = Muted,
                     fontSize = 11.sp,
                     lineHeight = 16.sp,
+                )
+            }
+
+            SectionCard(title = "7. Diagnóstico") {
+                Text(
+                    text = diagnostics.summary,
+                    color = if (diagnostics.windowAttached) Success else Warning,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Text(
+                    text = "Pantalla: ${diagnostics.screenSummary}",
+                    color = Muted,
+                    fontSize = 11.sp,
+                )
+                Text(
+                    text = "Recorte de cámara: ${diagnostics.cutoutSummary}",
+                    color = Muted,
+                    fontSize = 11.sp,
+                )
+                Text(
+                    text = "Accesibilidad: " + (if (permissions.accessibility) "activa" else "desactivada") +
+                        " · Oyente de notificaciones: " + (if (permissions.listenerConnected) "conectado" else "desconectado") +
+                        " · Servicio persistente: " + (if (permissions.persistentService) "activo" else "detenido"),
+                    color = Muted,
+                    fontSize = 11.sp,
+                )
+                Text(
+                    text = "Notificaciones permitidas: " +
+                        (if (permissions.postNotifications) "sí" else "no (el servicio persistente no mostrará su aviso)"),
+                    color = Muted,
+                    fontSize = 11.sp,
                 )
             }
 

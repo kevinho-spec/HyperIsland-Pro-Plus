@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * Android no expone a apps de terceros mediante APIs públicas qué método biométrico
  * desbloqueó el dispositivo; se reproduce la preferencia elegida al recibir ACTION_USER_PRESENT.
  */
-enum class UnlockAnimStyle { FACE_ID, FINGERPRINT, OFF }
+enum class UnlockAnimStyle { AUTO, FACE_ID, FINGERPRINT, OFF }
 
 /** Ajustes inmutables de la Isla Dinámica. Se actualizan a través de [IslandPreferences]. */
 data class IslandSettings(
@@ -27,6 +27,8 @@ data class IslandSettings(
     val showOnLockScreen: Boolean = IslandDefaults.SHOW_ON_LOCKSCREEN,
     val hideInLandscape: Boolean = IslandDefaults.HIDE_IN_LANDSCAPE,
     val unlockStyle: UnlockAnimStyle = IslandDefaults.UNLOCK_STYLE,
+    /** Servicio en primer plano opcional (decisión 6.1). Apagado por defecto. */
+    val persistentServiceEnabled: Boolean = IslandDefaults.PERSISTENT_SERVICE,
     val springStiffness: Float = IslandDefaults.SPRING_STIFFNESS,
     val springDampingRatio: Float = IslandDefaults.SPRING_DAMPING_RATIO,
     val enableMediaSession: Boolean = IslandDefaults.ENABLE_MEDIA_SESSION,
@@ -69,6 +71,7 @@ object IslandPreferences {
     private const val KEY_BLUETOOTH_BUDS = "enableBluetoothBuds"
     private const val KEY_PRIVACY_DOTS = "enablePrivacyDots"
     private const val KEY_DUAL = "enableDualSplitPill"
+    private const val KEY_PERSISTENT_SERVICE = "persistentServiceEnabled"
 
     private val _settings = MutableStateFlow(IslandSettings())
     val settings: StateFlow<IslandSettings> = _settings.asStateFlow()
@@ -100,6 +103,10 @@ object IslandPreferences {
             showOnLockScreen = sp.getBoolean(KEY_LOCKSCREEN, defaults.showOnLockScreen),
             hideInLandscape = sp.getBoolean(KEY_HIDE_LANDSCAPE, defaults.hideInLandscape),
             unlockStyle = unlockStyle,
+            persistentServiceEnabled = sp.getBoolean(
+                KEY_PERSISTENT_SERVICE,
+                defaults.persistentServiceEnabled,
+            ),
             enableMediaSession = sp.getBoolean(KEY_MEDIA, defaults.enableMediaSession),
             enableNotifications = sp.getBoolean(KEY_NOTIFICATIONS, defaults.enableNotifications),
             enableHyperCharge120W = sp.getBoolean(KEY_HYPERCHARGE, defaults.enableHyperCharge120W),
@@ -141,6 +148,7 @@ object IslandPreferences {
             putBoolean(KEY_BLUETOOTH_BUDS, updated.enableBluetoothBuds)
             putBoolean(KEY_PRIVACY_DOTS, updated.enablePrivacyDots)
             putBoolean(KEY_DUAL, updated.enableDualSplitPill)
+            putBoolean(KEY_PERSISTENT_SERVICE, updated.persistentServiceEnabled)
         }
     }
 
