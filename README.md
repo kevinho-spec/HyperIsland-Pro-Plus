@@ -23,12 +23,19 @@ iOS sobre el agujero de la cámara frontal del **Redmi Note 13 Pro+ 5G** con **H
 | Etapa | Contenido | Estado |
 | --- | --- | --- |
 | E0 | Fuentes en el repo + CI que compila desde el repo + firma estable | ✅ |
-| E1 | Esqueleto v4 + isla mínima calibrada | 🔄 en curso |
+| E1 | Base v4, Liquid Glass v0 y capturas de diseño automatizadas | ✅ |
 | E2 | Motor de estado y fuentes de actividad | ⏳ |
 | E3 | Ventana, gestos y calibración | ⏳ |
 | E4 | Sistema de diseño Liquid Glass | ⏳ |
 | E5 | Onboarding HyperOS + fiabilidad | ⏳ |
 | E6 | Release endurecido | ⏳ |
+
+## Capturas de diseño en CI
+
+Cada push genera `app/screenshots/island-gallery.png` con Robolectric + Roborazzi (render real de
+Compose en la JVM, sin emulador) y el workflow la commitea en la rama. Permite revisar el cristal,
+las proporciones y los desbordes de texto sin instalar nada. La validación final sigue siendo el
+dispositivo.
 
 ## Cómo conseguir el APK
 
