@@ -39,14 +39,14 @@ object LiquidGlass {
     val TintBottom = Color(0x08FFFFFF)  // 3 %
 
     // Bisel (rim)
-    val RimTop = Color(0x8CFFFFFF)      // 55 %
-    val RimMid = Color(0x1FFFFFFF)      // 12 %
-    val RimBottom = Color(0x33FFFFFF)   // 20 %
+    val RimTop = Color(0x66FFFFFF)      // 40 % (antes 55 %: se leía como alambre)
+    val RimMid = Color(0x14FFFFFF)      // 8 %
+    val RimBottom = Color(0x2BFFFFFF)   // 17 %
 
     val AccentDefault = Color(0xFF38BDF8)
 
     /** Grosor del bisel: por debajo de 1 dp se ve como cabello, estilo iOS. */
-    val RimWidth: Dp = 0.9.dp
+    val RimWidth: Dp = 0.75.dp
 
     /** Radio por defecto de tarjetas y chips. */
     val RadiusM: Dp = 18.dp
@@ -95,9 +95,9 @@ fun Modifier.liquidGlass(
         // 3 · Aura de la actividad (nace en el borde inferior)
         drawRoundRect(
             brush = Brush.radialGradient(
-                colors = listOf(accent.copy(alpha = 0.24f * tint), Color.Transparent),
-                center = Offset(w / 2f, h * 1.05f),
-                radius = h * 1.25f,
+                colors = listOf(accent.copy(alpha = 0.16f * tint), Color.Transparent),
+                center = Offset(w / 2f, h * 1.15f),
+                radius = h * 0.95f,
             ),
             size = size,
             cornerRadius = cornerRadius,
@@ -107,7 +107,7 @@ fun Modifier.liquidGlass(
         drawRoundRect(
             brush = Brush.linearGradient(
                 colors = listOf(
-                    Color.White.copy(alpha = 0.10f * tint),
+                    Color.White.copy(alpha = 0.08f * tint),
                     Color.Transparent,
                     Color.Transparent,
                 ),

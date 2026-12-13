@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyperisland.redminote13proplus.designsystem.LiquidGlass
@@ -132,7 +133,7 @@ private fun PillIdle(showRim: Boolean) {
 private fun PillCompact() {
     Box(
         modifier = Modifier
-            .width(196.dp)
+            .width(220.dp)
             .height(34.dp)
             .clip(RoundedCornerShape(17.dp))
             .liquidGlass(radius = 17.dp, expanded = true, accent = AccentMusic)
@@ -154,10 +155,18 @@ private fun PillCompact() {
                 Text(
                     text = "Bohemian Rhapsody",
                     color = Color.White,
-                    fontSize = 11.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                Text("Queen", color = SecondaryText, fontSize = 9.sp)
+                Text(
+                    text = "Queen",
+                    color = SecondaryText,
+                    fontSize = 8.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             Spacer(Modifier.weight(1f))
             MusicBarsPreview()
@@ -177,7 +186,7 @@ private fun ExpandedSample(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(if (actions.isEmpty()) 132.dp else 158.dp)
+            .height(if (actions.isEmpty()) 128.dp else 148.dp)
             .clip(RoundedCornerShape(34.dp))
             .liquidGlass(radius = 34.dp, expanded = true, accent = accent)
             .padding(horizontal = 18.dp, vertical = 14.dp),
@@ -203,6 +212,8 @@ private fun ExpandedSample(
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Text(text = subtitle, color = SecondaryText, fontSize = 11.sp)
                 }
