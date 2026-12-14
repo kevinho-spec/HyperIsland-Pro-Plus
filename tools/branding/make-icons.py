@@ -122,6 +122,10 @@ def main() -> None:
     logo.paste(symbol, (0, 0), symbol)
     logo.save(nodpi / "ioskk_logo.png")
 
+    # Icono "clásico" como recurso propio: el XML adaptativo no se puede pintar en Compose,
+    # así que la vista previa y la pantalla Acerca de usan este PNG directamente.
+    legacy(mark, 512, circular=False).save(nodpi / "ioskk_legacy_icon.png")
+
     print("marca y logotipo generados en drawable-nodpi")
 
 

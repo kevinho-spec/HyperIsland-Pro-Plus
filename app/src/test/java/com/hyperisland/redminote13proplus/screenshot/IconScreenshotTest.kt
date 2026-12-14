@@ -91,7 +91,7 @@ class IconScreenshotTest {
     private fun LegacyIcon() {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
-                painter = painterResource(R.mipmap.ic_launcher),
+                painter = painterResource(R.drawable.ioskk_legacy_icon),
                 contentDescription = null,
                 modifier = Modifier
                     .size(100.dp)
