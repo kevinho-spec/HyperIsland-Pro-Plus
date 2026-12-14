@@ -1,14 +1,12 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-14 02:08:25 UTC
-Commit: 6dce0c3f7572d28836b98c93a36eacedb5705a2c
+Date (UTC): 2026-12-14 02:15:19 UTC
+Commit: 02a8d68bb2c95074acbf31d16283455b7c601c91
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: repository-secret
 
 === STEP: ./gradlew clean assembleDebug ===
 STATUS: SUCCESS
-> Task :app:processDebugResources
 > Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugNativeLibs
 > Task :app:compileDebugKotlin
 > Task :app:mergeExtDexDebug
 
@@ -19,26 +17,42 @@ w: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/ma
 > Task :app:dexBuilderDebug
 > Task :app:mergeDebugGlobalSynthetics
 > Task :app:processDebugJavaRes
+> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeLibDexDebug
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
-
 > Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeDebugJavaResource
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797214113240.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797214526024.json
 
-BUILD SUCCESSFUL in 2m 15s
+BUILD SUCCESSFUL in 2m
 40 actionable tasks: 39 executed, 1 up-to-date
 
 === STEP: ./gradlew testDebugUnitTest (estado, privacidad, biometría, iconos) ===
-STATUS: SUCCESS
+STATUS: FAILED
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
 > Task :app:parseDebugLocalResources UP-TO-DATE
 > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
 > Task :app:extractDeepLinksDebug UP-TO-DATE
@@ -51,232 +65,41 @@ STATUS: SUCCESS
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
 > Task :app:processDebugUnitTestManifest
-> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
-> Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797214244346.json
 
-BUILD SUCCESSFUL in 46s
+> Task :app:testDebugUnitTest
+
+AppIconsResolveTest > resuelve el logotipo del propio paquete y lo deja en cache FAILED
+    java.lang.AssertionError at AppIconsResolveTest.kt:34
+
+AppIconsResolveTest > invalidar un paquete descarta su logotipo cacheado FAILED
+    java.lang.AssertionError at AppIconsResolveTest.kt:66
+
+30 tests completed, 2 failed
+
+> Task :app:testDebugUnitTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797214643833.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 32s
 31 actionable tasks: 8 executed, 1 from cache, 22 up-to-date
-
-=== STEP: ./gradlew lintDebug ===
-STATUS: SUCCESS
-> Task :app:parseDebugLocalResources UP-TO-DATE
-> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksDebug UP-TO-DATE
-> Task :app:processDebugMainManifest UP-TO-DATE
-> Task :app:processDebugManifest UP-TO-DATE
-> Task :app:processDebugManifestForPackage UP-TO-DATE
-> Task :app:processDebugResources UP-TO-DATE
-> Task :app:compileDebugKotlin UP-TO-DATE
-> Task :app:javaPreCompileDebug UP-TO-DATE
-> Task :app:compileDebugJavaWithJavac UP-TO-DATE
-> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
-> Task :app:preDebugAndroidTestBuild SKIPPED
-> Task :app:generateDebugAndroidTestResValues FROM-CACHE
-> Task :app:generateDebugAndroidTestLintModel
-> Task :app:extractProguardFiles
-> Task :app:generateDebugLintReportModel
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:generateDebugUnitTestLintModel
-> Task :app:lintAnalyzeDebugAndroidTest
-> Task :app:lintAnalyzeDebugUnitTest
-> Task :app:lintAnalyzeDebug
-
-> Task :app:lintReportDebug
-Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
-
-> Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797214291085.json
-
-BUILD SUCCESSFUL in 48s
-30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
-
-=== STEP (no bloqueante): ./gradlew testDebugUnitTest (capturas Roborazzi) ===
-STATUS: SUCCESS
-> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
-> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
-> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:mergeDebugShaders UP-TO-DATE
-> Task :app:compileDebugShaders NO-SOURCE
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:mergeDebugAssets UP-TO-DATE
-> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
-> Task :app:processDebugUnitTestManifest UP-TO-DATE
-> Task :app:generateDebugUnitTestConfig UP-TO-DATE
-> Task :app:processDebugJavaRes UP-TO-DATE
-> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
-> Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797214340126.json
-
-BUILD SUCCESSFUL in 21s
-31 actionable tasks: 1 executed, 30 up-to-date
-
-=== STEP: ./gradlew clean assembleRelease ===
-STATUS: SUCCESS
-> Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
-> Task :app:validateSigningRelease
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
-> Task :app:processReleaseResources
-
-> Task :app:compileReleaseKotlin
-w: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/service/IslandNotificationListener.kt:423:49 'static field EXTRA_LARGE_ICON: String' is deprecated. Deprecated in Java.
-
-> Task :app:compileReleaseJavaWithJavac
-> Task :app:mergeReleaseGeneratedProguardFiles
-> Task :app:processReleaseJavaRes
-> Task :app:generateReleaseLintVitalReportModel
-> Task :app:mergeReleaseJavaResource
-> Task :app:expandReleaseArtProfileWildcards
-> Task :app:lintVitalAnalyzeRelease
-> Task :app:minifyReleaseWithR8
-> Task :app:lintVitalReportRelease
-> Task :app:lintVitalRelease
-> Task :app:convertShrunkResourcesToBinaryRelease
-> Task :app:optimizeReleaseResources
-> Task :app:compileReleaseArtProfile
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797214361436.json
-
-BUILD SUCCESSFUL in 1m 35s
-52 actionable tasks: 45 executed, 7 from cache
-
-=== APK FILE INFO ===
--rw-r--r-- 1 runner runner 2.0M Dec 14 02:14 app/build/outputs/apk/release/app-release.apk
-Bytes: 2056225
-
-=== SHA-256 ===
-3d3328487397466ef7c0095f74d0f05bd21ace83a57b000829ff14c7fc1f442a  app/build/outputs/apk/release/app-release.apk
-
-=== aapt2 dump badging ===
-package: name='com.hyperisland.redminote13proplus' versionCode='18' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
-minSdkVersion:'34'
-targetSdkVersion:'36'
-uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
-uses-permission: name='android.permission.FOREGROUND_SERVICE'
-uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
-uses-permission: name='android.permission.POST_NOTIFICATIONS'
-uses-permission: name='com.hyperisland.redminote13proplus.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
-application-label:'iOSKK'
-application-label-af:'iOSKK'
-application-label-am:'iOSKK'
-application-label-ar:'iOSKK'
-application-label-as:'iOSKK'
-application-label-az:'iOSKK'
-application-label-be:'iOSKK'
-application-label-bg:'iOSKK'
-application-label-bn:'iOSKK'
-application-label-bs:'iOSKK'
-application-label-ca:'iOSKK'
-application-label-cs:'iOSKK'
-application-label-da:'iOSKK'
-application-label-de:'iOSKK'
-application-label-el:'iOSKK'
-application-label-en-AU:'iOSKK'
-application-label-en-CA:'iOSKK'
-application-label-en-GB:'iOSKK'
-application-label-en-IN:'iOSKK'
-application-label-en-XC:'iOSKK'
-application-label-es:'iOSKK'
-application-label-es-US:'iOSKK'
-application-label-et:'iOSKK'
-application-label-eu:'iOSKK'
-application-label-fa:'iOSKK'
-application-label-fi:'iOSKK'
-application-label-fr:'iOSKK'
-application-label-fr-CA:'iOSKK'
-application-label-gl:'iOSKK'
-application-label-gu:'iOSKK'
-application-label-hi:'iOSKK'
-application-label-hr:'iOSKK'
-application-label-hu:'iOSKK'
-application-label-hy:'iOSKK'
-application-label-in:'iOSKK'
-application-label-is:'iOSKK'
-application-label-it:'iOSKK'
-
-=== apksigner verify --verbose --print-certs ===
-Verifies
-Verified using v1 scheme (JAR signing): false
-Verified using v2 scheme (APK Signature Scheme v2): false
-Verified using v3 scheme (APK Signature Scheme v3): true
-Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v4 scheme (APK Signature Scheme v4): false
-Verified for SourceStamp: false
-Number of signers: 1
-Signer #1 certificate DN: CN=HyperIsland Pro Plus, OU=Android Native, O=HyperIsland, C=PA
-Signer #1 certificate SHA-256 digest: 6c922e798038f9d85bbba7713716569e44cc218253edd5063b5c4cb1bd883ed2
-Signer #1 certificate SHA-1 digest: a2a608af395e9bf1735c2e12c295443163e79cb4
-Signer #1 certificate MD5 digest: aba0d71724ef761c5708fff3c7ec672f
-Signer #1 key algorithm: RSA
-Signer #1 key size (bits): 4096
-Signer #1 public key SHA-256 digest: 019ff11cd6c4f27d772d897a55f066a0197e323124e69f56a3cfa812f93353d2
-Signer #1 public key SHA-1 digest: 9e02b9420c2ad50f5470fb9fc7d4ddffdf7a2dcd
-Signer #1 public key MD5 digest: 41fbd316514300293fef9d06b08b8b03
-
-=== zipalign -c -v 4 ===
- 1754068 res/2p.png (OK)
- 1811928 res/8c.png (OK)
- 1813204 res/9w.png (OK)
- 1814085 res/BW.xml (OK - compressed)
- 1814372 res/Em.png (OK)
- 1818212 res/FS.png (OK)
- 1820272 res/Gc.png (OK)
- 1823784 res/Lf.png (OK)
- 1830028 res/Me.png (OK)
- 1831720 res/QZ.png (OK)
- 1833672 res/RJ.png (OK)
- 1836528 res/Ul.png (OK)
- 1840032 res/Yt.png (OK)
- 1842600 res/_h.png (OK)
- 1911584 res/_q.png (OK)
- 1920416 res/as.png (OK)
- 1929844 res/fO.png (OK)
- 1932416 res/mU.png (OK)
- 1938252 res/o-.png (OK)
- 1942224 res/wb.png (OK)
- 1943992 res/yn.png (OK)
- 1945428 res/zR.png (OK)
- 1946232 res/zr.png (OK)
- 1949092 resources.arsc (OK)
-Verification successful
-
-=== unzip -t ===
-    testing: res/RJ.png               OK
-    testing: res/Ul.png               OK
-    testing: res/Yt.png               OK
-    testing: res/_h.png               OK
-    testing: res/_q.png               OK
-    testing: res/as.png               OK
-    testing: res/fO.png               OK
-    testing: res/mU.png               OK
-    testing: res/o-.png               OK
-    testing: res/wb.png               OK
-    testing: res/yn.png               OK
-    testing: res/zR.png               OK
-    testing: res/zr.png               OK
-    testing: resources.arsc           OK
-No errors detected in compressed data of app/build/outputs/apk/release/app-release.apk.
-
-=== CONTINUIDAD DE FIRMA ===
-APK publicado antes : 6c922e798038f9d85bbba7713716569e44cc218253edd5063b5c4cb1bd883ed2
-APK nuevo           : 6c922e798038f9d85bbba7713716569e44cc218253edd5063b5c4cb1bd883ed2
-RESULTADO: misma firma. Actualizacion directa, sin desinstalar.
