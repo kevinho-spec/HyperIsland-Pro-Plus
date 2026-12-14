@@ -423,8 +423,10 @@ class IslandNotificationListener : NotificationListenerService() {
             ?: bitmapExtra(extras, Notification.EXTRA_LARGE_ICON)
 
     private fun bitmapExtra(extras: Bundle, key: String): Bitmap? {
+        // getParcelable(String) es genérico y obsoleto desde API 33; el tipo real se decide abajo,
+        // por eso se lee como Parcelable genérico y no se filtra aquí.
         @Suppress("DEPRECATION")
-        val raw = runCatching { extras.getParcelable(key) }.getOrNull()
+        val raw: Any? = runCatching { extras.getParcelable<android.os.Parcelable>(key) }.getOrNull()
         return when (raw) {
             is Bitmap -> raw
             // Algunas apps entregan un Icon en lugar de un Bitmap; se dibuja al tamaño del tile.
