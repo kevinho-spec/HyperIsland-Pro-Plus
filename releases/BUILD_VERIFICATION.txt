@@ -1,6 +1,6 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-14 00:37:42 UTC
-Commit: 09b0d6c4073519fa5bfd503cd7c410fea4340814
+Date (UTC): 2026-12-14 00:40:28 UTC
+Commit: 4488c8e63faa6c5efceed6977274b20c89a718ba
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: repository-secret
 
@@ -51,19 +51,19 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugResources
 > Task :app:checkDebugDuplicateClasses
 
-> Task :app:compileDebugKotlin
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:105:9 Unresolved reference 'group'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:130:13 Unresolved reference 'cubicTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:131:13 Unresolved reference 'cubicTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:132:13 Unresolved reference 'cubicTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:163:13 Unresolved reference 'quadraticBezierTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:164:13 Unresolved reference 'quadraticBezierTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:182:13 Unresolved reference 'quadraticBezierTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:183:13 Unresolved reference 'quadraticBezierTo'.
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:8:44 Unresolved reference 'cubicTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:11:44 Unresolved reference 'quadraticBezierTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:133:13 Unresolved reference 'cubicTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:134:13 Unresolved reference 'cubicTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:135:13 Unresolved reference 'cubicTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:166:13 Unresolved reference 'quadraticBezierTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:167:13 Unresolved reference 'quadraticBezierTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:185:13 Unresolved reference 'quadraticBezierTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:186:13 Unresolved reference 'quadraticBezierTo'.
 
 > Task :app:mergeExtDexDebug
-> Task :app:compileDebugKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797208668378.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797208834757.json
 
 FAILURE: Build failed with an exception.
 
@@ -78,5 +78,5 @@ Execution failed for task ':app:compileDebugKotlin'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 54s
+BUILD FAILED in 1m 39s
 25 actionable tasks: 24 executed, 1 up-to-date
