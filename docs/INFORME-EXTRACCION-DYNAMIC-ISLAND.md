@@ -229,7 +229,9 @@ CI verde, APK firmado con la misma clave y ninguna función previa eliminada.
 | `service/IslandNotificationListener.kt` | Extrae icono pequeño, icono grande (Bitmap **o** `Icon`) y portada de `MediaMetadata`; limpia cachés al conectar y al retirar notificaciones. |
 | `ui/IslandSurfaces.kt` | Tarjetas de llamada, navegación, temporizador, grabación y genérica muestran el logo de su app; música muestra la portada real. |
 | `ui/preview/IslandGallery.kt` | Nueva tarjeta de notificación con el paquete **real** de iOSKK: la captura del CI muestra el logotipo auténtico que devuelve `PackageManager`. |
-| `test/AppIconsCacheTest.kt` | 6 pruebas: lectura, desalojo LRU real, límite, `remove`/`clear`, límite inválido y claves en blanco. |
+| `icons/IconResolver.kt` | Política de resolución (caché → recurso → respaldo → `null`) sin Android, para poder probarla entera. |
+| `test/AppIconsCacheTest.kt` | 12 pruebas: LRU (lectura, desalojo, límite, `remove`/`clear`, límite inválido), orden de resolución, una sola consulta por paquete, normalización de espacios, respaldo sólo si falla el paquete, fallo no cacheado, `invalidate` y claves en blanco. |
+| `test/AppIconsResolveTest.kt` | Borde Android en Robolectric: paquete inexistente → `null`, respaldo con `Bitmap` real, `invalidate`. |
 
 Decisiones de diseño
 
@@ -240,3 +242,20 @@ Decisiones de diseño
 - Iconos adaptativos y antiguos se aplanan igual con `Drawable.toBitmap(128,128)`; monocromos
   (`Icon` de notificación) se rasterizan al mismo tamaño y se usan sólo si el paquete falla.
 - La portada se guarda reducida: doce carátulas de 1024 px serían 48 MB de heap para tiles de 52 dp.
+- `AppBadge` consulta primero la caché **en memoria** y sólo consulta en segundo plano la primera
+  vez que ve un paquete: sin destello del glifo de respaldo en las recomposiciones normales.
+
+### Límite de la evidencia (declarado, no oculto)
+
+El `PackageManager` sombreado de Robolectric devuelve `null` para iconos de lanzador de apps
+instaladas. Por eso:
+
+- el camino "icono de lanzador" está probado en la **política pura** (`AppIconsCacheTest`, 12
+  pruebas), que es donde vive toda la lógica de orden y caché;
+- el borde Android (decodificación real con `Drawable.toBitmap`) **no** puede probarse en JVM y sólo
+  queda validado por el propio `PackageManager` en el dispositivo;
+- la captura de la galería muestra en su tarjeta de notificación la **rama de respaldo**, que es
+  exactamente lo que verá el usuario cuando un paquete no se pueda resolver.
+
+Conclusión honesta: no se afirma nada sobre el aspecto del logotipo en pantalla que no esté
+respaldado por una prueba; lo que falta se cierra en la fase 7-H (dispositivo).

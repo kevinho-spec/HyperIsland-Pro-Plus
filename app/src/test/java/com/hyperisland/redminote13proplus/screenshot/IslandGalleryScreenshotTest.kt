@@ -31,9 +31,11 @@ class IslandGalleryScreenshotTest {
 
     @Test
     fun islandGallery() {
-        // La galería incluye una tarjeta con el paquete real de iOSKK. Precalentar la caché con el
-        // resolutor de verdad hace que la captura muestre el logotipo auténtico en lugar del glifo
-        // de respaldo que se dibuja mientras la consulta está en curso.
+        // La galería incluye una tarjeta de notificación con el paquete real de iOSKK. Precalentar
+        // la caché ejercita el resolutor de verdad antes de componer. Aviso honesto: el
+        // PackageManager sombreado de Robolectric no entrega iconos de lanzador de apps instaladas,
+        // así que en esta captura la tarjeta muestra la rama de respaldo (glifo de la actividad),
+        // que es justamente lo que verá el usuario si un paquete no se puede resolver.
         val context = RuntimeEnvironment.getApplication()
         AppIcons.load(context, context.packageName)
         compose.setContent { IslandGallery() }
