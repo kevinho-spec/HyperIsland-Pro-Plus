@@ -80,89 +80,116 @@ object IslandIcons {
     // ------------------------------------------------------------------ telefono
 
     val CallAnswer: ImageVector = vector {
-        stroke(3.2f) {
-            moveTo(6.60f, 7.40f)
-            lineTo(17.40f, 16.60f)
+        stroke(4.6f) {
+            moveTo(7.90f, 7.90f)
+            lineTo(16.10f, 16.10f)
         }
-        stroke(3.0f) {
-            moveTo(3.40f, 9.90f)
-            lineTo(9.90f, 3.40f)
-            moveTo(14.10f, 20.60f)
-            lineTo(20.60f, 14.10f)
+        stroke(3.9f) {
+            moveTo(5.40f, 11.40f)
+            lineTo(11.40f, 5.40f)
+            moveTo(12.60f, 18.60f)
+            lineTo(18.60f, 12.60f)
         }
     }
 
     val CallEnd: ImageVector = vector {
-        stroke(3.2f) {
-            moveTo(19.07f, 11.43f)
-            lineTo(4.93f, 12.57f)
+        stroke(4.6f) {
+            moveTo(7.90f, 16.10f)
+            lineTo(16.10f, 7.90f)
         }
-        stroke(3.0f) {
-            moveTo(19.57f, 7.40f)
-            lineTo(19.57f, 16.60f)
-            moveTo(4.43f, 7.40f)
-            lineTo(4.43f, 16.60f)
+        stroke(3.9f) {
+            moveTo(5.40f, 12.60f)
+            lineTo(11.40f, 18.60f)
+            moveTo(12.60f, 5.40f)
+            lineTo(18.60f, 11.40f)
         }
     }
 
     // ------------------------------------------------------------------ actividades
 
     val MusicNote: ImageVector = vector {
-        polygon(listOf(9.4f to 16.6f, 9.4f to 5.4f, 18.6f to 3.2f, 18.6f to 14.4f))
         polygon(
             listOf(
-            10.00f to 17.20f,
-            9.91f to 17.87f,
-            9.65f to 18.50f,
-            9.24f to 19.04f,
-            8.70f to 19.45f,
-            8.07f to 19.71f,
-            7.40f to 19.80f,
-            6.73f to 19.71f,
-            6.10f to 19.45f,
-            5.56f to 19.04f,
-            5.15f to 18.50f,
-            4.89f to 17.87f,
-            4.80f to 17.20f,
-            4.89f to 16.53f,
-            5.15f to 15.90f,
-            5.56f to 15.36f,
-            6.10f to 14.95f,
-            6.73f to 14.69f,
-            7.40f to 14.60f,
-            8.07f to 14.69f,
-            8.70f to 14.95f,
-            9.24f to 15.36f,
-            9.65f to 15.90f,
-            9.91f to 16.53f,
+            9.20f to 4.40f,
+            18.40f to 2.40f,
+            18.40f to 6.00f,
+            9.20f to 8.00f,
             ),
         )
         polygon(
             listOf(
-            19.20f to 15.00f,
-            19.11f to 15.67f,
-            18.85f to 16.30f,
-            18.44f to 16.84f,
-            17.90f to 17.25f,
-            17.27f to 17.51f,
-            16.60f to 17.60f,
-            15.93f to 17.51f,
-            15.30f to 17.25f,
-            14.76f to 16.84f,
-            14.35f to 16.30f,
-            14.09f to 15.67f,
-            14.00f to 15.00f,
-            14.09f to 14.33f,
-            14.35f to 13.70f,
-            14.76f to 13.16f,
-            15.30f to 12.75f,
-            15.93f to 12.49f,
-            16.60f to 12.40f,
-            17.27f to 12.49f,
-            17.90f to 12.75f,
-            18.44f to 13.16f,
-            18.85f to 13.70f,
-            19.11f to 14.33f,
+            9.20f to 4.40f,
+            10.70f to 4.40f,
+            10.70f to 17.00f,
+            9.20f to 17.00f,
+            ),
+        )
+        polygon(
+            listOf(
+            16.90f to 2.60f,
+            18.40f to 2.60f,
+            18.40f to 15.00f,
+            16.90f to 15.00f,
+            ),
+        )
+        polygon(
+            listOf(
+            10.80f to 17.60f,
+            10.72f to 18.27f,
+            10.48f to 18.90f,
+            10.10f to 19.46f,
+            9.59f to 19.90f,
+            8.99f to 20.22f,
+            8.34f to 20.38f,
+            7.66f to 20.38f,
+            7.01f to 20.22f,
+            6.41f to 19.90f,
+            5.90f to 19.46f,
+            5.52f to 18.90f,
+            5.28f to 18.27f,
+            5.20f to 17.60f,
+            5.28f to 16.93f,
+            5.52f to 16.30f,
+            5.90f to 15.74f,
+            6.41f to 15.30f,
+            7.01f to 14.98f,
+            7.66f to 14.82f,
+            8.34f to 14.82f,
+            8.99f to 14.98f,
+            9.59f to 15.30f,
+            10.10f to 15.74f,
+            10.48f to 16.30f,
+            10.72f to 16.93f,
+            ),
+        )
+        polygon(
+            listOf(
+            18.60f to 15.60f,
+            18.52f to 16.27f,
+            18.28f to 16.90f,
+            17.90f to 17.46f,
+            17.39f to 17.90f,
+            16.79f to 18.22f,
+            16.14f to 18.38f,
+            15.46f to 18.38f,
+            14.81f to 18.22f,
+            14.21f to 17.90f,
+            13.70f to 17.46f,
+            13.32f to 16.90f,
+            13.08f to 16.27f,
+            13.00f to 15.60f,
+            13.08f to 14.93f,
+            13.32f to 14.30f,
+            13.70f to 13.74f,
+            14.21f to 13.30f,
+            14.81f to 12.98f,
+            15.46f to 12.82f,
+            16.14f to 12.82f,
+            16.79f to 12.98f,
+            17.39f to 13.30f,
+            17.90f to 13.74f,
+            18.28f to 14.30f,
+            18.52f to 14.93f,
             ),
         )
     }
@@ -239,39 +266,47 @@ object IslandIcons {
     }
 
     val Headphones: ImageVector = vector {
-        stroke(2.2f) {
-            moveTo(3.80f, 14.20f)
-            lineTo(3.90f, 12.92f)
-            lineTo(4.20f, 11.67f)
-            lineTo(4.69f, 10.48f)
-            lineTo(5.37f, 9.38f)
-            lineTo(6.20f, 8.40f)
-            lineTo(7.18f, 7.57f)
-            lineTo(8.28f, 6.89f)
-            lineTo(9.47f, 6.40f)
-            lineTo(10.72f, 6.10f)
-            lineTo(12.00f, 6.00f)
-            lineTo(13.28f, 6.10f)
-            lineTo(14.53f, 6.40f)
-            lineTo(15.72f, 6.89f)
-            lineTo(16.82f, 7.57f)
-            lineTo(17.80f, 8.40f)
-            lineTo(18.63f, 9.38f)
-            lineTo(19.31f, 10.48f)
-            lineTo(19.80f, 11.67f)
-            lineTo(20.10f, 12.92f)
-            lineTo(20.20f, 14.20f)
+        stroke(2.3f) {
+            moveTo(3.90f, 13.90f)
+            lineTo(3.97f, 12.84f)
+            lineTo(4.18f, 11.80f)
+            lineTo(4.52f, 10.80f)
+            lineTo(4.99f, 9.85f)
+            lineTo(5.57f, 8.97f)
+            lineTo(6.27f, 8.17f)
+            lineTo(7.07f, 7.47f)
+            lineTo(7.95f, 6.89f)
+            lineTo(8.90f, 6.42f)
+            lineTo(9.90f, 6.08f)
+            lineTo(10.94f, 5.87f)
+            lineTo(12.00f, 5.80f)
+            lineTo(13.06f, 5.87f)
+            lineTo(14.10f, 6.08f)
+            lineTo(15.10f, 6.42f)
+            lineTo(16.05f, 6.89f)
+            lineTo(16.93f, 7.47f)
+            lineTo(17.73f, 8.17f)
+            lineTo(18.43f, 8.97f)
+            lineTo(19.01f, 9.85f)
+            lineTo(19.48f, 10.80f)
+            lineTo(19.82f, 11.80f)
+            lineTo(20.03f, 12.84f)
+            lineTo(20.10f, 13.90f)
         }
         polygon(
             listOf(
-            2.60f to 12.60f,
-            6.80f to 12.60f,
-            6.80f to 20.60f,
-            2.60f to 20.60f,
-            17.20f to 12.60f,
-            21.40f to 12.60f,
-            21.40f to 20.60f,
-            17.20f to 20.60f,
+            2.80f to 12.20f,
+            6.90f to 12.20f,
+            6.90f to 19.40f,
+            2.80f to 19.40f,
+            ),
+        )
+        polygon(
+            listOf(
+            17.10f to 12.20f,
+            21.20f to 12.20f,
+            21.20f to 19.40f,
+            17.10f to 19.40f,
             ),
         )
     }
@@ -310,82 +345,80 @@ object IslandIcons {
     val Mic: ImageVector = vector {
         polygon(
             listOf(
-            15.10f to 6.60f,
-            14.99f to 7.40f,
-            14.68f to 8.15f,
-            14.19f to 8.79f,
-            13.55f to 9.28f,
-            12.80f to 9.59f,
-            12.00f to 9.70f,
-            11.20f to 9.59f,
-            10.45f to 9.28f,
-            9.81f to 8.79f,
-            9.32f to 8.15f,
-            9.01f to 7.40f,
-            8.90f to 6.60f,
-            9.01f to 5.80f,
-            9.32f to 5.05f,
-            9.81f to 4.41f,
-            10.45f to 3.92f,
-            11.20f to 3.61f,
+            9.10f to 6.40f,
+            9.13f to 5.99f,
+            9.22f to 5.58f,
+            9.36f to 5.20f,
+            9.56f to 4.83f,
+            9.81f to 4.50f,
+            10.10f to 4.21f,
+            10.43f to 3.96f,
+            10.80f to 3.76f,
+            11.18f to 3.62f,
+            11.59f to 3.53f,
             12.00f to 3.50f,
-            12.80f to 3.61f,
-            13.55f to 3.92f,
-            14.19f to 4.41f,
-            14.68f to 5.05f,
-            14.99f to 5.80f,
-            15.10f to 11.40f,
-            14.99f to 12.20f,
-            14.68f to 12.95f,
-            14.19f to 13.59f,
-            13.55f to 14.08f,
-            12.80f to 14.39f,
-            12.00f to 14.50f,
-            11.20f to 14.39f,
-            10.45f to 14.08f,
-            9.81f to 13.59f,
-            9.32f to 12.95f,
-            9.01f to 12.20f,
-            8.90f to 11.40f,
-            9.01f to 10.60f,
-            9.32f to 9.85f,
-            9.81f to 9.21f,
-            10.45f to 8.72f,
-            11.20f to 8.41f,
-            12.00f to 8.30f,
-            12.80f to 8.41f,
-            13.55f to 8.72f,
-            14.19f to 9.21f,
-            14.68f to 9.85f,
-            14.99f to 10.60f,
-            8.90f to 6.60f,
-            15.10f to 6.60f,
-            15.10f to 11.40f,
-            8.90f to 11.40f,
+            12.41f to 3.53f,
+            12.82f to 3.62f,
+            13.20f to 3.76f,
+            13.57f to 3.96f,
+            13.90f to 4.21f,
+            14.19f to 4.50f,
+            14.44f to 4.83f,
+            14.64f to 5.20f,
+            14.78f to 5.58f,
+            14.87f to 5.99f,
+            14.90f to 6.40f,
+            14.90f to 10.20f,
+            14.87f to 10.61f,
+            14.78f to 11.02f,
+            14.64f to 11.40f,
+            14.44f to 11.77f,
+            14.19f to 12.10f,
+            13.90f to 12.39f,
+            13.57f to 12.64f,
+            13.20f to 12.84f,
+            12.82f to 12.98f,
+            12.41f to 13.07f,
+            12.00f to 13.10f,
+            11.59f to 13.07f,
+            11.18f to 12.98f,
+            10.80f to 12.84f,
+            10.43f to 12.64f,
+            10.10f to 12.39f,
+            9.81f to 12.10f,
+            9.56f to 11.77f,
+            9.36f to 11.40f,
+            9.22f to 11.02f,
+            9.13f to 10.61f,
+            9.10f to 10.20f,
             ),
         )
         stroke(1.9f) {
-            moveTo(17.36f, 13.75f)
-            lineTo(17.00f, 14.54f)
-            lineTo(16.52f, 15.27f)
-            lineTo(15.94f, 15.92f)
-            lineTo(15.27f, 16.47f)
-            lineTo(14.52f, 16.91f)
-            lineTo(13.71f, 17.24f)
-            lineTo(12.87f, 17.43f)
-            lineTo(12.00f, 17.50f)
-            lineTo(11.13f, 17.43f)
-            lineTo(10.29f, 17.24f)
-            lineTo(9.48f, 16.91f)
-            lineTo(8.73f, 16.47f)
-            lineTo(8.06f, 15.92f)
-            lineTo(7.48f, 15.27f)
-            lineTo(7.00f, 14.54f)
-            lineTo(6.64f, 13.75f)
+            moveTo(17.08f, 13.97f)
+            lineTo(16.74f, 14.59f)
+            lineTo(16.32f, 15.16f)
+            lineTo(15.84f, 15.67f)
+            lineTo(15.30f, 16.12f)
+            lineTo(14.71f, 16.50f)
+            lineTo(14.07f, 16.80f)
+            lineTo(13.40f, 17.02f)
+            lineTo(12.70f, 17.16f)
+            lineTo(12.00f, 17.20f)
+            lineTo(11.30f, 17.16f)
+            lineTo(10.60f, 17.02f)
+            lineTo(9.93f, 16.80f)
+            lineTo(9.29f, 16.50f)
+            lineTo(8.70f, 16.12f)
+            lineTo(8.16f, 15.67f)
+            lineTo(7.68f, 15.16f)
+            lineTo(7.26f, 14.59f)
+            lineTo(6.92f, 13.97f)
         }
         stroke(1.9f) {
-            moveTo(12f, 17.5f); lineTo(12f, 21.2f)
-            moveTo(9f, 21.2f); lineTo(15f, 21.2f)
+            moveTo(12.00f, 17.20f)
+            lineTo(12.00f, 20.60f)
+            moveTo(9.20f, 20.60f)
+            lineTo(14.80f, 20.60f)
         }
     }
 

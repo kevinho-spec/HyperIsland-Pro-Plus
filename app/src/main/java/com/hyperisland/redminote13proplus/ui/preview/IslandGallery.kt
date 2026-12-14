@@ -148,7 +148,7 @@ fun IslandGallery() {
                 CompactCard(state = charge, width = 94.dp)
             }
 
-            ExpandedCard(state = music, height = 142.dp)
+            ExpandedCard(state = music, height = 134.dp)
             ExpandedCard(state = call, height = 100.dp)
             ExpandedCard(state = recording, height = 100.dp)
             ExpandedCard(state = navigation, height = 104.dp)

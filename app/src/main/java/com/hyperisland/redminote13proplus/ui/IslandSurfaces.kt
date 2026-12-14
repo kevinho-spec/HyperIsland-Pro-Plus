@@ -64,12 +64,20 @@ internal fun IslandCompactSurface(state: IslandState, showPrivacy: Boolean) {
     ) {
         IslandIcon(icon = kindIcon(state.primaryKind), tint = accent, size = 15.dp)
         Spacer(Modifier.width(9.dp))
+
+        // En carga el protagonista es el porcentaje: no se duplica con el título de la tarjeta.
+        val headline = if (state.primaryKind == LiveActivityKind.HYPERCHARGE && state.isCharging) {
+            "${state.batteryPercent}%"
+        } else {
+            compactLabel(state)
+        }
         Text(
-            text = compactLabel(state),
+            text = headline,
             color = Color.White,
             fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
+            softWrap = false,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
@@ -77,12 +85,16 @@ internal fun IslandCompactSurface(state: IslandState, showPrivacy: Boolean) {
 
         when (state.primaryKind) {
             LiveActivityKind.MUSIC -> MusicBars(playing = state.isPlaying)
-            LiveActivityKind.HYPERCHARGE -> Text(
-                text = "${state.batteryPercent}%",
-                color = AppleGreen,
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Bold,
-            )
+            LiveActivityKind.HYPERCHARGE -> if (state.isCharging && state.estimatedWatts > 1f) {
+                Text(
+                    text = String.format(Locale.US, "%.0f W", state.estimatedWatts),
+                    color = AppleGreen,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
             LiveActivityKind.TIMER,
             LiveActivityKind.RECORDING,
             LiveActivityKind.CALL,
