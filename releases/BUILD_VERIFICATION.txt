@@ -1,6 +1,6 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-14 00:59:34 UTC
-Commit: 37e3ded6e6e434c5912d421f5d17b8cc97307ec6
+Date (UTC): 2026-12-14 01:06:37 UTC
+Commit: 1f6ff985930077aaa0f9670665e8cee5109d67d9
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: repository-secret
 
@@ -17,10 +17,10 @@ STATUS: SUCCESS
 > Task :app:dexBuilderDebug
 > Task :app:mergeDebugGlobalSynthetics
 > Task :app:processDebugJavaRes
-> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeLibDexDebug
-> Task :app:mergeDebugNativeLibs
+> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeDebugJavaResource
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
@@ -32,9 +32,9 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209982558.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210403872.json
 
-BUILD SUCCESSFUL in 2m 23s
+BUILD SUCCESSFUL in 2m 5s
 40 actionable tasks: 39 executed, 1 up-to-date
 
 === STEP: ./gradlew testDebugUnitTest (estado, privacidad, biometría) ===
@@ -50,24 +50,24 @@ STATUS: SUCCESS
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
 > Task :app:processDebugUnitTestManifest
-> Task :app:generateDebugUnitTestConfig
 > Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210122088.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210525935.json
 
-BUILD SUCCESSFUL in 32s
+BUILD SUCCESSFUL in 29s
 31 actionable tasks: 8 executed, 1 from cache, 22 up-to-date
 
 === STEP: ./gradlew lintDebug ===
@@ -98,9 +98,9 @@ STATUS: SUCCESS
 Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
 
 > Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210155185.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210556101.json
 
-BUILD SUCCESSFUL in 52s
+BUILD SUCCESSFUL in 42s
 30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
 
 === STEP (no bloqueante): ./gradlew testDebugUnitTest (capturas Roborazzi) ===
@@ -121,13 +121,14 @@ STATUS: SUCCESS
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:processDebugUnitTestJavaRes UP-TO-DATE
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210208355.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210599085.json
 
-BUILD SUCCESSFUL in 21s
+BUILD SUCCESSFUL in 17s
 31 actionable tasks: 1 executed, 30 up-to-date
 
 === STEP: ./gradlew clean assembleRelease ===
 STATUS: SUCCESS
+> Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
@@ -135,36 +136,35 @@ STATUS: SUCCESS
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:processReleaseManifestForPackage
 > Task :app:processReleaseResources
 > Task :app:compileReleaseKotlin
 > Task :app:compileReleaseJavaWithJavac
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:expandReleaseArtProfileWildcards
 > Task :app:mergeReleaseJavaResource
+> Task :app:expandReleaseArtProfileWildcards
 > Task :app:lintVitalAnalyzeRelease
-> Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
+> Task :app:minifyReleaseWithR8
 > Task :app:convertShrunkResourcesToBinaryRelease
 > Task :app:optimizeReleaseResources
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210230518.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210617326.json
 
-BUILD SUCCESSFUL in 1m 44s
+BUILD SUCCESSFUL in 1m 18s
 52 actionable tasks: 45 executed, 7 from cache
 
 === APK FILE INFO ===
--rw-r--r-- 1 runner runner 2.0M Dec 14 01:05 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 2.0M Dec 14 01:11 app/build/outputs/apk/release/app-release.apk
 Bytes: 2056225
 
 === SHA-256 ===
-25474fc940354c0e7d8cfc18fd89a91dc85b16fba1555b79b2c274faed4a50d0  app/build/outputs/apk/release/app-release.apk
+4afbb4b781affe0e47ca105391c5de684ffe822555b3361819f9167ffd9589ee  app/build/outputs/apk/release/app-release.apk
 
 === aapt2 dump badging ===
 package: name='com.hyperisland.redminote13proplus' versionCode='17' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
