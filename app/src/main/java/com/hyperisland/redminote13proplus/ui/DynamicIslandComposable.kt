@@ -1,6 +1,7 @@
 package com.hyperisland.redminote13proplus.ui
 
 import android.app.PendingIntent
+import androidx.compose.foundation.Image
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -51,6 +52,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -78,12 +80,12 @@ import kotlinx.coroutines.delay
 import kotlin.math.abs
 
 // Paleta estilo Apple iOS sobre AMOLED puro (#000000)
-private val AppleGreen = Color(0xFF30D158)
-private val AppleOrange = Color(0xFFFF9F0A)
-private val AppleRed = Color(0xFFFF453A)
-private val ApplePurple = Color(0xFFBF5AF2)
-private val SkyBlue = Color(0xFF38BDF8)
-private val SecondaryText = Color(0xFFA1A1AA)
+internal val AppleGreen = Color(0xFF30D158)
+internal val AppleOrange = Color(0xFFFF9F0A)
+internal val AppleRed = Color(0xFFFF453A)
+internal val ApplePurple = Color(0xFFBF5AF2)
+internal val SkyBlue = Color(0xFF38BDF8)
+internal val SecondaryText = Color(0xFFA1A1AA)
 
 /**
  * Raíz de la Isla Dinámica montada dentro de la ventana `TYPE_ACCESSIBILITY_OVERLAY`.
@@ -115,18 +117,22 @@ fun DynamicIslandRoot(
         state.mode == IslandMode.COMPACT &&
         state.secondary != null
 
-    val expandedHeight = when {
-        state.actions.isNotEmpty() -> 170.dp
-        state.primaryKind == LiveActivityKind.HYPERCHARGE -> 152.dp
-        else -> 136.dp
+    // Cada actividad tiene su altura natural: una llamada no necesita el alto de un reproductor.
+    val expandedHeight = when (state.primaryKind) {
+        LiveActivityKind.MUSIC -> 152.dp
+        LiveActivityKind.CALL -> 106.dp
+        LiveActivityKind.NAVIGATION -> 110.dp
+        LiveActivityKind.TIMER, LiveActivityKind.RECORDING -> 106.dp
+        LiveActivityKind.HYPERCHARGE -> 124.dp
+        else -> if (state.actions.isNotEmpty()) 150.dp else 116.dp
     }
 
     val targetWidth: Dp = when {
         isUnlocking && state.unlockStyleActive == UnlockAnimStyle.FACE_ID -> 138.dp
         isUnlocking -> 208.dp
         isIdle -> if (showPrivacy) (cfg.baseWidthDp + 18f).dp else cfg.baseWidthDp.dp
-        state.mode == IslandMode.COMPACT -> if (hasSplitPill) 180.dp else 220.dp
-        else -> 348.dp
+        state.mode == IslandMode.COMPACT -> if (hasSplitPill) 186.dp else 228.dp
+        else -> 352.dp
     }
     val targetHeight: Dp = when {
         isUnlocking && state.unlockStyleActive == UnlockAnimStyle.FACE_ID -> 138.dp
@@ -188,8 +194,7 @@ fun DynamicIslandRoot(
                                 onDoubleTap()
                             },
                         )
-                    }
-                    .padding(horizontal = 14.dp, vertical = 7.dp),
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 if (isUnlocking) {
@@ -202,11 +207,11 @@ fun DynamicIslandRoot(
                                 cameraActive = state.privacyCameraActive,
                                 micActive = state.privacyMicActive,
                             )
-                            IslandMode.COMPACT -> CompactContent(
+                            IslandMode.COMPACT -> IslandCompactSurface(
                                 state = state,
                                 showPrivacy = showPrivacy,
                             )
-                            IslandMode.EXPANDED -> ExpandedContent(
+                            IslandMode.EXPANDED -> IslandExpandedSurface(
                                 state = state,
                                 showPrivacy = showPrivacy,
                                 onAction = onAction,
@@ -248,7 +253,7 @@ fun DynamicIslandRoot(
                         activePulse = secondarySlot.kind == LiveActivityKind.CALL ||
                             secondarySlot.kind == LiveActivityKind.RECORDING ||
                             (secondarySlot.kind == LiveActivityKind.HYPERCHARGE && state.isCharging),
-                        size = 13.sp,
+                        size = 15.dp,
                     )
                 }
             }
@@ -278,215 +283,7 @@ private fun IdlePrivacyContent(
 }
 
 @Composable
-private fun CompactContent(state: IslandState, showPrivacy: Boolean) {
-    val slot = state.primary
-    val chronoText = slot?.let { rememberChronometerText(it) }
-    Row(
-        modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        KindGlyph(
-            kind = state.primaryKind,
-            activePulse = state.primaryKind == LiveActivityKind.CALL ||
-                state.primaryKind == LiveActivityKind.RECORDING ||
-                (state.primaryKind == LiveActivityKind.HYPERCHARGE && state.isCharging),
-            size = 13.sp,
-        )
-        Spacer(Modifier.width(9.dp))
-        Text(
-            text = compactLabel(state),
-            color = Color.White,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(8.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-        ) {
-            if (showPrivacy) {
-                PrivacyDots(
-                    cameraActive = state.privacyCameraActive,
-                    micActive = state.privacyMicActive,
-                )
-            }
-            when (state.primaryKind) {
-                LiveActivityKind.MUSIC -> MusicBars(playing = state.isPlaying)
-                LiveActivityKind.HYPERCHARGE -> Text(
-                    text = "${state.batteryPercent}%",
-                    color = AppleGreen,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                LiveActivityKind.TIMER, LiveActivityKind.RECORDING, LiveActivityKind.CALL -> {
-                    if (!chronoText.isNullOrBlank()) {
-                        Text(
-                            text = chronoText,
-                            color = kindColor(state.primaryKind),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
-                }
-                else -> Spacer(Modifier.width(1.dp))
-            }
-        }
-    }
-}
-
-@Composable
-private fun ExpandedContent(
-    state: IslandState,
-    showPrivacy: Boolean,
-    onAction: (PendingIntent) -> Unit,
-) {
-    val slot = state.primary
-    val chronoText = slot?.let { rememberChronometerText(it) }
-
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.SpaceBetween,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(kindColor(state.primaryKind).copy(alpha = 0.20f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                KindGlyph(
-                    kind = state.primaryKind,
-                    activePulse = state.primaryKind == LiveActivityKind.CALL ||
-                        state.primaryKind == LiveActivityKind.RECORDING,
-                    size = 18.sp,
-                )
-            }
-            Spacer(Modifier.width(10.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = state.title.ifBlank { state.appLabel.ifBlank { "Actividad en vivo" } },
-                    color = Color.White,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                val subtitleLine = buildString {
-                    val base = state.subtitle.ifBlank { state.appLabel }
-                    if (base.isNotBlank()) append(base)
-                    if (!chronoText.isNullOrBlank() && !base.contains(chronoText)) {
-                        if (isNotEmpty()) append(" · ")
-                        append(chronoText)
-                    }
-                }
-                if (subtitleLine.isNotBlank()) {
-                    Text(
-                        text = subtitleLine,
-                        color = SecondaryText,
-                        fontSize = 12.sp,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-            if (showPrivacy) {
-                Spacer(Modifier.width(6.dp))
-                PrivacyDots(
-                    cameraActive = state.privacyCameraActive,
-                    micActive = state.privacyMicActive,
-                )
-            }
-            if (state.primaryKind == LiveActivityKind.MUSIC) {
-                Spacer(Modifier.width(8.dp))
-                MusicBars(playing = state.isPlaying)
-            }
-        }
-
-        if (state.primaryKind == LiveActivityKind.HYPERCHARGE) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(5.dp)
-                    .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.16f)),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(state.batteryPercent.coerceIn(0, 100) / 100f)
-                        .fillMaxHeight()
-                        .clip(CircleShape)
-                        .background(Brush.horizontalGradient(listOf(SkyBlue, AppleGreen))),
-                )
-            }
-        }
-
-        if (state.actions.isNotEmpty()) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                state.actions.take(3).forEach { action ->
-                    ActionChip(
-                        action = action,
-                        onAction = onAction,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                }
-            }
-        } else {
-            Text(
-                text = "Doble toque para abrir ${state.appLabel.ifBlank { "la app" }}",
-                color = SecondaryText,
-                fontSize = 10.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
-@Composable
-private fun ActionChip(
-    action: IslandAction,
-    onAction: (PendingIntent) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val bgColor = when {
-        action.isDestructive -> AppleRed.copy(alpha = 0.28f)
-        action.isPrimary -> AppleGreen.copy(alpha = 0.26f)
-        else -> Color.White.copy(alpha = 0.15f)
-    }
-    val textColor = when {
-        action.isDestructive -> Color(0xFFFF8A80)
-        action.isPrimary -> AppleGreen
-        else -> Color.White
-    }
-    Box(
-        modifier = modifier
-            .clip(CircleShape)
-            .background(bgColor)
-            .clickable { onAction(action.intent) }
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = action.title,
-            color = textColor,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-@Composable
-private fun PrivacyDots(cameraActive: Boolean, micActive: Boolean) {
+internal fun PrivacyDots(cameraActive: Boolean, micActive: Boolean) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -511,18 +308,7 @@ private fun PrivacyDots(cameraActive: Boolean, micActive: Boolean) {
 }
 
 @Composable
-private fun KindGlyph(kind: LiveActivityKind, activePulse: Boolean, size: TextUnit) {
-    val glyph = when (kind) {
-        LiveActivityKind.MUSIC -> "♪"
-        LiveActivityKind.CALL -> "☏"
-        LiveActivityKind.TIMER -> "⏱"
-        LiveActivityKind.HYPERCHARGE -> "⚡"
-        LiveActivityKind.NOTIFICATION -> "✉"
-        LiveActivityKind.NAVIGATION -> "➦"
-        LiveActivityKind.EARBUDS -> "◎"
-        LiveActivityKind.RECORDING -> "●"
-        LiveActivityKind.NONE -> "•"
-    }
+private fun KindGlyph(kind: LiveActivityKind, activePulse: Boolean, size: Dp) {
     val alpha = if (activePulse) {
         val transition = rememberInfiniteTransition(label = "glyphPulse")
         val animated by transition.animateFloat(
@@ -535,17 +321,16 @@ private fun KindGlyph(kind: LiveActivityKind, activePulse: Boolean, size: TextUn
     } else {
         1f
     }
-    Text(
-        text = glyph,
-        color = kindColor(kind),
-        fontSize = size,
-        fontWeight = FontWeight.Bold,
-        modifier = Modifier.alpha(alpha),
+    Image(
+        imageVector = kindIcon(kind),
+        contentDescription = null,
+        colorFilter = ColorFilter.tint(kindColor(kind).copy(alpha = alpha)),
+        modifier = Modifier.size(size),
     )
 }
 
 @Composable
-private fun MusicBars(playing: Boolean) {
+internal fun MusicBars(playing: Boolean) {
     val colors = listOf(SkyBlue, ApplePurple, Color(0xFFE879F9), Color(0xFF7DD3FC))
     val fractions = if (playing) {
         val transition = rememberInfiniteTransition(label = "musicBars")
@@ -575,7 +360,7 @@ private fun MusicBars(playing: Boolean) {
 }
 
 @Composable
-private fun rememberChronometerText(slot: ActivitySlot): String? {
+internal fun rememberChronometerText(slot: ActivitySlot): String? {
     val base = slot.chronometerBaseMs ?: return null
     var nowMs by remember(base) { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(base) {
@@ -690,13 +475,13 @@ private fun DrawScope.drawFaceIdGlyph(color: Color, unlocked: Boolean) {
 
 // ====================================================================== utilidades
 
-private fun compactLabel(state: IslandState): String = when (state.primaryKind) {
+internal fun compactLabel(state: IslandState): String = when (state.primaryKind) {
     LiveActivityKind.HYPERCHARGE -> state.title.ifBlank { "Cargando" }
     LiveActivityKind.MUSIC -> state.title.ifBlank { state.appLabel }
     else -> state.title.ifBlank { state.appLabel }
 }
 
-private fun kindColor(kind: LiveActivityKind): Color = when (kind) {
+internal fun kindColor(kind: LiveActivityKind): Color = when (kind) {
     LiveActivityKind.MUSIC -> ApplePurple
     LiveActivityKind.CALL -> AppleGreen
     LiveActivityKind.TIMER -> AppleOrange
