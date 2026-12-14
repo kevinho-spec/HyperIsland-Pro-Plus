@@ -1,6 +1,6 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-14 00:52:24 UTC
-Commit: 3412877baa8d43ca9cc0172da8c7ff919ffdf0c0
+Date (UTC): 2026-12-14 00:59:34 UTC
+Commit: 37e3ded6e6e434c5912d421f5d17b8cc97307ec6
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: repository-secret
 
@@ -17,10 +17,10 @@ STATUS: SUCCESS
 > Task :app:dexBuilderDebug
 > Task :app:mergeDebugGlobalSynthetics
 > Task :app:processDebugJavaRes
-> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugJniLibFolders
-> Task :app:mergeProjectDexDebug
+> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugNativeLibs
+> Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugJavaResource
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
@@ -32,9 +32,9 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209553344.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209982558.json
 
-BUILD SUCCESSFUL in 2m 3s
+BUILD SUCCESSFUL in 2m 23s
 40 actionable tasks: 39 executed, 1 up-to-date
 
 === STEP: ./gradlew testDebugUnitTest (estado, privacidad, biometría) ===
@@ -51,23 +51,23 @@ STATUS: SUCCESS
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
-> Task :app:mergeDebugShaders UP-TO-DATE
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
 > Task :app:processDebugUnitTestManifest
-> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209670924.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210122088.json
 
-BUILD SUCCESSFUL in 26s
+BUILD SUCCESSFUL in 32s
 31 actionable tasks: 8 executed, 1 from cache, 22 up-to-date
 
 === STEP: ./gradlew lintDebug ===
@@ -98,9 +98,9 @@ STATUS: SUCCESS
 Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
 
 > Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209697879.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210155185.json
 
-BUILD SUCCESSFUL in 42s
+BUILD SUCCESSFUL in 52s
 30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
 
 === STEP (no bloqueante): ./gradlew testDebugUnitTest (capturas Roborazzi) ===
@@ -121,9 +121,9 @@ STATUS: SUCCESS
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:processDebugUnitTestJavaRes UP-TO-DATE
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209740960.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210208355.json
 
-BUILD SUCCESSFUL in 19s
+BUILD SUCCESSFUL in 21s
 31 actionable tasks: 1 executed, 30 up-to-date
 
 === STEP: ./gradlew clean assembleRelease ===
@@ -154,17 +154,17 @@ STATUS: SUCCESS
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209760524.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210230518.json
 
-BUILD SUCCESSFUL in 1m 23s
+BUILD SUCCESSFUL in 1m 44s
 52 actionable tasks: 45 executed, 7 from cache
 
 === APK FILE INFO ===
--rw-r--r-- 1 runner runner 2.0M Dec 14 00:57 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 2.0M Dec 14 01:05 app/build/outputs/apk/release/app-release.apk
 Bytes: 2056225
 
 === SHA-256 ===
-0314c0499f8d69e646b1b30cd4bce165f53ad0acd6ecbab2ff682b113302d6ef  app/build/outputs/apk/release/app-release.apk
+25474fc940354c0e7d8cfc18fd89a91dc85b16fba1555b79b2c274faed4a50d0  app/build/outputs/apk/release/app-release.apk
 
 === aapt2 dump badging ===
 package: name='com.hyperisland.redminote13proplus' versionCode='17' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
