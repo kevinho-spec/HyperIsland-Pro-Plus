@@ -119,12 +119,12 @@ fun DynamicIslandRoot(
 
     // Cada actividad tiene su altura natural: una llamada no necesita el alto de un reproductor.
     val expandedHeight = when (state.primaryKind) {
-        LiveActivityKind.MUSIC -> 134.dp
-        LiveActivityKind.CALL -> 100.dp
-        LiveActivityKind.NAVIGATION -> 104.dp
-        LiveActivityKind.TIMER, LiveActivityKind.RECORDING -> 100.dp
-        LiveActivityKind.HYPERCHARGE -> 118.dp
-        else -> if (state.actions.isNotEmpty()) 146.dp else 112.dp
+        LiveActivityKind.MUSIC -> 128.dp
+        LiveActivityKind.CALL -> 84.dp
+        LiveActivityKind.NAVIGATION -> 88.dp
+        LiveActivityKind.TIMER, LiveActivityKind.RECORDING -> 88.dp
+        LiveActivityKind.HYPERCHARGE -> 104.dp
+        else -> if (state.actions.isNotEmpty()) 108.dp else 96.dp
     }
 
     val targetWidth: Dp = when {

@@ -548,7 +548,7 @@ private fun CircleButton(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        IslandIcon(icon = icon, tint = tint, size = size * 0.46f)
+        IslandIcon(icon = icon, tint = tint, size = size * 0.52f)
     }
 }
 
