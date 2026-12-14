@@ -142,17 +142,17 @@ fun IslandGallery() {
                 fontWeight = FontWeight.Bold,
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 IdlePill()
-                CompactCard(state = music, width = 228.dp)
-                CompactCard(state = timer, width = 150.dp)
+                CompactCard(state = music, width = 198.dp)
+                CompactCard(state = charge, width = 94.dp)
             }
 
-            ExpandedCard(state = music, height = 152.dp)
-            ExpandedCard(state = call, height = 106.dp)
-            ExpandedCard(state = recording, height = 106.dp)
-            ExpandedCard(state = navigation, height = 110.dp)
-            ExpandedCard(state = charge, height = 124.dp)
+            ExpandedCard(state = music, height = 142.dp)
+            ExpandedCard(state = call, height = 100.dp)
+            ExpandedCard(state = recording, height = 100.dp)
+            ExpandedCard(state = navigation, height = 104.dp)
+            ExpandedCard(state = charge, height = 118.dp)
         }
     }
 }
@@ -161,7 +161,7 @@ fun IslandGallery() {
 private fun IdlePill() {
     Box(
         modifier = Modifier
-            .width(96.dp)
+            .width(84.dp)
             .height(34.dp)
             .clip(RoundedCornerShape(17.dp))
             .liquidGlass(radius = 17.dp, expanded = false, showRim = true),
@@ -188,7 +188,12 @@ private fun ExpandedCard(state: IslandState, height: androidx.compose.ui.unit.Dp
             .fillMaxWidth()
             .height(height)
             .clip(RoundedCornerShape(36.dp))
-            .liquidGlass(radius = 36.dp, expanded = true, accent = kindColor(state.primaryKind)),
+            .liquidGlass(
+                radius = 36.dp,
+                expanded = true,
+                accent = kindColor(state.primaryKind),
+                tintStrength = 0.7f,
+            ),
     ) {
         IslandExpandedSurface(state = state, showPrivacy = state.hasPrivacyIndicator, onAction = {})
     }

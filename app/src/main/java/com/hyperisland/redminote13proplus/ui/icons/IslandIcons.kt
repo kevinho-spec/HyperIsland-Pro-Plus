@@ -81,31 +81,27 @@ object IslandIcons {
 
     val CallAnswer: ImageVector = vector {
         stroke(3.2f) {
-            moveTo(5.20f, 6.40f)
-            lineTo(8.40f, 9.60f)
-            lineTo(15.60f, 14.40f)
-            lineTo(18.80f, 17.60f)
+            moveTo(6.60f, 7.40f)
+            lineTo(17.40f, 16.60f)
         }
         stroke(3.0f) {
-            moveTo(4.40f, 8.40f)
-            lineTo(8.60f, 4.20f)
-            moveTo(15.40f, 19.80f)
-            lineTo(19.60f, 15.60f)
+            moveTo(3.40f, 9.90f)
+            lineTo(9.90f, 3.40f)
+            moveTo(14.10f, 20.60f)
+            lineTo(20.60f, 14.10f)
         }
     }
 
     val CallEnd: ImageVector = vector {
         stroke(3.2f) {
-            moveTo(20.77f, 11.15f)
-            lineTo(16.24f, 11.15f)
-            lineTo(7.76f, 12.85f)
-            lineTo(3.23f, 12.85f)
+            moveTo(19.07f, 11.43f)
+            lineTo(4.93f, 12.57f)
         }
         stroke(3.0f) {
-            moveTo(19.92f, 9.17f)
-            lineTo(19.92f, 15.11f)
-            moveTo(4.08f, 8.89f)
-            lineTo(4.08f, 14.83f)
+            moveTo(19.57f, 7.40f)
+            lineTo(19.57f, 16.60f)
+            moveTo(4.43f, 7.40f)
+            lineTo(4.43f, 16.60f)
         }
     }
 

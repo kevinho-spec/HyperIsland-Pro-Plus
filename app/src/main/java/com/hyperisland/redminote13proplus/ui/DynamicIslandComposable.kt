@@ -119,12 +119,12 @@ fun DynamicIslandRoot(
 
     // Cada actividad tiene su altura natural: una llamada no necesita el alto de un reproductor.
     val expandedHeight = when (state.primaryKind) {
-        LiveActivityKind.MUSIC -> 152.dp
-        LiveActivityKind.CALL -> 106.dp
-        LiveActivityKind.NAVIGATION -> 110.dp
-        LiveActivityKind.TIMER, LiveActivityKind.RECORDING -> 106.dp
-        LiveActivityKind.HYPERCHARGE -> 124.dp
-        else -> if (state.actions.isNotEmpty()) 150.dp else 116.dp
+        LiveActivityKind.MUSIC -> 142.dp
+        LiveActivityKind.CALL -> 100.dp
+        LiveActivityKind.NAVIGATION -> 104.dp
+        LiveActivityKind.TIMER, LiveActivityKind.RECORDING -> 100.dp
+        LiveActivityKind.HYPERCHARGE -> 118.dp
+        else -> if (state.actions.isNotEmpty()) 146.dp else 112.dp
     }
 
     val targetWidth: Dp = when {
@@ -176,6 +176,9 @@ fun DynamicIslandRoot(
                         radius = animRadius,
                         expanded = state.mode == IslandMode.EXPANDED || isUnlocking,
                         accent = kindColor(state.primaryKind),
+                        // La isla expandida es negra de verdad: el color vive en la carátula,
+                        // los controles y el aura, no en un velo sobre toda la superficie.
+                        tintStrength = if (state.mode == IslandMode.EXPANDED) 0.7f else 1f,
                         showRim = cfg.showOledRim,
                     )
                     .pointerInput(isIdle, isUnlocking) {
