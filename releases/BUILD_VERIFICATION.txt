@@ -1,40 +1,40 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-14 01:06:37 UTC
-Commit: 1f6ff985930077aaa0f9670665e8cee5109d67d9
+Date (UTC): 2026-12-14 01:12:41 UTC
+Commit: 818143ae148ce28cf4df7b82f777f67767baf043
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: repository-secret
 
 === STEP: ./gradlew clean assembleDebug ===
 STATUS: SUCCESS
-> Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:processDebugResources
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugKotlin
-> Task :app:mergeExtDexDebug
-> Task :app:compileDebugJavaWithJavac
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
-> Task :app:processDebugJavaRes
-> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugJniLibFolders
-> Task :app:mergeProjectDexDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugNativeLibs
-> Task :app:mergeDebugJavaResource
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
 
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210403872.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210768838.json
 
-BUILD SUCCESSFUL in 2m 5s
+BUILD SUCCESSFUL in 1m 54s
 40 actionable tasks: 39 executed, 1 up-to-date
 
 === STEP: ./gradlew testDebugUnitTest (estado, privacidad, biometría) ===
@@ -50,24 +50,24 @@ STATUS: SUCCESS
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
 > Task :app:processDebugUnitTestManifest
-> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210525935.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210878773.json
 
-BUILD SUCCESSFUL in 29s
+BUILD SUCCESSFUL in 25s
 31 actionable tasks: 8 executed, 1 from cache, 22 up-to-date
 
 === STEP: ./gradlew lintDebug ===
@@ -98,9 +98,9 @@ STATUS: SUCCESS
 Wrote HTML report to file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/build/reports/lint-results-debug.html
 
 > Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210556101.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210904746.json
 
-BUILD SUCCESSFUL in 42s
+BUILD SUCCESSFUL in 41s
 30 actionable tasks: 9 executed, 1 from cache, 20 up-to-date
 
 === STEP (no bloqueante): ./gradlew testDebugUnitTest (capturas Roborazzi) ===
@@ -121,17 +121,17 @@ STATUS: SUCCESS
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:processDebugUnitTestJavaRes UP-TO-DATE
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210599085.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210945957.json
 
 BUILD SUCCESSFUL in 17s
 31 actionable tasks: 1 executed, 30 up-to-date
 
 === STEP: ./gradlew clean assembleRelease ===
 STATUS: SUCCESS
-> Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
+> Task :app:processReleaseManifestForPackage
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
@@ -142,32 +142,32 @@ STATUS: SUCCESS
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:mergeReleaseJavaResource
 > Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseJavaResource
 > Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
-> Task :app:minifyReleaseWithR8
 > Task :app:convertShrunkResourcesToBinaryRelease
 > Task :app:optimizeReleaseResources
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210617326.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797210963391.json
 
-BUILD SUCCESSFUL in 1m 18s
+BUILD SUCCESSFUL in 1m 15s
 52 actionable tasks: 45 executed, 7 from cache
 
 === APK FILE INFO ===
--rw-r--r-- 1 runner runner 2.0M Dec 14 01:11 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 2.0M Dec 14 01:17 app/build/outputs/apk/release/app-release.apk
 Bytes: 2056225
 
 === SHA-256 ===
-4afbb4b781affe0e47ca105391c5de684ffe822555b3361819f9167ffd9589ee  app/build/outputs/apk/release/app-release.apk
+2580caf7e722423d62f704bd8a2a30dc19a180776b4b9d7392cf3bf9c5290f95  app/build/outputs/apk/release/app-release.apk
 
 === aapt2 dump badging ===
-package: name='com.hyperisland.redminote13proplus' versionCode='17' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.hyperisland.redminote13proplus' versionCode='18' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'34'
 targetSdkVersion:'36'
 uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
@@ -233,30 +233,30 @@ Signer #1 public key SHA-1 digest: 9e02b9420c2ad50f5470fb9fc7d4ddffdf7a2dcd
 Signer #1 public key MD5 digest: 41fbd316514300293fef9d06b08b8b03
 
 === zipalign -c -v 4 ===
- 1754064 res/2p.png (OK)
- 1811924 res/8c.png (OK)
- 1813200 res/9w.png (OK)
- 1814081 res/BW.xml (OK - compressed)
- 1814368 res/Em.png (OK)
- 1818208 res/FS.png (OK)
- 1820268 res/Gc.png (OK)
- 1823780 res/Lf.png (OK)
- 1830024 res/Me.png (OK)
- 1831716 res/QZ.png (OK)
- 1833668 res/RJ.png (OK)
- 1836524 res/Ul.png (OK)
- 1840028 res/Yt.png (OK)
- 1842596 res/_h.png (OK)
- 1911580 res/_q.png (OK)
- 1920412 res/as.png (OK)
- 1929840 res/fO.png (OK)
- 1932412 res/mU.png (OK)
- 1938248 res/o-.png (OK)
- 1942220 res/wb.png (OK)
- 1943988 res/yn.png (OK)
- 1945424 res/zR.png (OK)
- 1946228 res/zr.png (OK)
- 1949088 resources.arsc (OK)
+ 1754068 res/2p.png (OK)
+ 1811928 res/8c.png (OK)
+ 1813204 res/9w.png (OK)
+ 1814085 res/BW.xml (OK - compressed)
+ 1814372 res/Em.png (OK)
+ 1818212 res/FS.png (OK)
+ 1820272 res/Gc.png (OK)
+ 1823784 res/Lf.png (OK)
+ 1830028 res/Me.png (OK)
+ 1831720 res/QZ.png (OK)
+ 1833672 res/RJ.png (OK)
+ 1836528 res/Ul.png (OK)
+ 1840032 res/Yt.png (OK)
+ 1842600 res/_h.png (OK)
+ 1911584 res/_q.png (OK)
+ 1920416 res/as.png (OK)
+ 1929844 res/fO.png (OK)
+ 1932416 res/mU.png (OK)
+ 1938252 res/o-.png (OK)
+ 1942224 res/wb.png (OK)
+ 1943992 res/yn.png (OK)
+ 1945428 res/zR.png (OK)
+ 1946232 res/zr.png (OK)
+ 1949092 resources.arsc (OK)
 Verification successful
 
 === unzip -t ===
