@@ -3,11 +3,13 @@ package com.hyperisland.redminote13proplus.screenshot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.hyperisland.redminote13proplus.icons.AppIcons
 import com.hyperisland.redminote13proplus.ui.preview.IslandGallery
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -29,6 +31,11 @@ class IslandGalleryScreenshotTest {
 
     @Test
     fun islandGallery() {
+        // La galería incluye una tarjeta con el paquete real de iOSKK. Precalentar la caché con el
+        // resolutor de verdad hace que la captura muestre el logotipo auténtico en lugar del glifo
+        // de respaldo que se dibuja mientras la consulta está en curso.
+        val context = RuntimeEnvironment.getApplication()
+        AppIcons.load(context, context.packageName)
         compose.setContent { IslandGallery() }
         compose.onRoot().captureRoboImage("screenshots/island-gallery.png")
     }

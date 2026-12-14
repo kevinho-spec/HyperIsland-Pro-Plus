@@ -8,7 +8,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,13 +43,18 @@ internal fun AppBadge(
     shapeRadius: Dp = size * 0.28f,
 ) {
     val context = LocalContext.current
-    val logo by produceState<ImageBitmap?>(initialValue = null, packageName) {
-        value = if (packageName.isBlank()) {
-            null
-        } else {
-            AppIcons.loadAsync(context.applicationContext, packageName)?.asImageBitmap()
+    // Primero la caché en memoria: un logo ya resuelto se pinta en el mismo fotograma, sin el
+    // destello del glifo de respaldo que sí aparece la primera vez que se ve un paquete.
+    val cached = remember(packageName) {
+        if (packageName.isBlank()) null else AppIcons.cached(packageName)?.asImageBitmap()
+    }
+    var loaded by remember(packageName) { mutableStateOf(cached) }
+    LaunchedEffect(packageName) {
+        if (loaded == null && packageName.isNotBlank()) {
+            loaded = AppIcons.loadAsync(context.applicationContext, packageName)?.asImageBitmap()
         }
     }
+    val logo = loaded
 
     Box(
         modifier = Modifier
