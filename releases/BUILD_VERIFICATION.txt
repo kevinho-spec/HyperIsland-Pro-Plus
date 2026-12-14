@@ -1,6 +1,6 @@
 === HYPERISLAND PRO+ BUILD & VERIFICATION REPORT ===
-Date (UTC): 2026-12-14 00:40:28 UTC
-Commit: 4488c8e63faa6c5efceed6977274b20c89a718ba
+Date (UTC): 2026-12-14 00:43:39 UTC
+Commit: f4624b763f2d03e790c4c70fce87252376fbe3ad
 Branch: arena/959ac806-hyperisland-pro-plus
 Signing mode: repository-secret
 
@@ -40,7 +40,6 @@ Daemon will be stopped at the end of the build
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
@@ -48,22 +47,47 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:processDebugResources
+> Task :app:processDebugManifestForPackage
 > Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:compileDebugKotlin
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/IslandSurfaces.kt:250:36 Unresolved reference 'CallAnswer'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/IslandSurfaces.kt:279:57 Unresolved reference 'CallAnswer'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/IslandSurfaces.kt:616:42 Unresolved reference 'CallAnswer'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:82:9 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:82:15 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:82:16 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:82:20 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:82:22 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:82:22 Function declaration must have a name.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:83:13 Unresolved reference 'moveTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:84:13 Unresolved reference 'lineTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:85:13 Unresolved reference 'lineTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:86:13 Unresolved reference 'lineTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:88:9 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:88:15 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:88:16 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:88:20 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:88:22 Syntax error: Expecting member declaration.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:88:22 Function declaration must have a name.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:89:13 Unresolved reference 'moveTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:90:13 Unresolved reference 'lineTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:91:13 Unresolved reference 'moveTo'.
+e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:92:13 Unresolved reference 'lineTo'.
 
 > Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:8:44 Unresolved reference 'cubicTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:11:44 Unresolved reference 'quadraticBezierTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:133:13 Unresolved reference 'cubicTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:134:13 Unresolved reference 'cubicTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:135:13 Unresolved reference 'cubicTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:166:13 Unresolved reference 'quadraticBezierTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:167:13 Unresolved reference 'quadraticBezierTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:185:13 Unresolved reference 'quadraticBezierTo'.
-e: file:///home/runner/work/HyperIsland-Pro-Plus/HyperIsland-Pro-Plus/app/src/main/java/com/hyperisland/redminote13proplus/ui/icons/IslandIcons.kt:186:13 Unresolved reference 'quadraticBezierTo'.
-
-> Task :app:mergeExtDexDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797208834757.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle_build-1797209026539.json
 
 FAILURE: Build failed with an exception.
 
@@ -78,5 +102,5 @@ Execution failed for task ':app:compileDebugKotlin'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 39s
-25 actionable tasks: 24 executed, 1 up-to-date
+BUILD FAILED in 1m 35s
+32 actionable tasks: 31 executed, 1 up-to-date
