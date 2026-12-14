@@ -82,6 +82,21 @@ fun IslandGallery() {
             ),
         ),
     )
+    // Paquete real (el propio iOSKK): en la captura se ve el logotipo que devuelve PackageManager,
+    // así la galería demuestra el sistema de iconos con un recurso auténtico y no con un mock.
+    val notification = IslandState(
+        primary = ActivitySlot(
+            kind = LiveActivityKind.NOTIFICATION,
+            title = "Nueva actualización disponible",
+            subtitle = "Toca para revisar los cambios",
+            appLabel = "iOSKK",
+            packageName = context.packageName,
+            actions = listOf(
+                IslandAction("Marcar leído", dummyIntent, isPrimary = true),
+                IslandAction("Descartar", dummyIntent, isDestructive = true),
+            ),
+        ),
+    )
     val navigation = IslandState(
         primary = ActivitySlot(
             kind = LiveActivityKind.NAVIGATION,
@@ -153,6 +168,7 @@ fun IslandGallery() {
             ExpandedCard(state = recording, height = 84.dp)
             ExpandedCard(state = navigation, height = 88.dp)
             ExpandedCard(state = charge, height = 104.dp)
+            ExpandedCard(state = notification, height = 96.dp)
         }
     }
 }

@@ -2,6 +2,7 @@ package com.hyperisland.redminote13proplus.service
 
 import android.app.Notification
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSession
@@ -12,6 +13,8 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import com.hyperisland.redminote13proplus.config.IslandPreferences
+import com.hyperisland.redminote13proplus.icons.AppIcons
+import com.hyperisland.redminote13proplus.icons.NotificationArt
 import com.hyperisland.redminote13proplus.config.IslandSettings
 import com.hyperisland.redminote13proplus.state.ActivitySlot
 import com.hyperisland.redminote13proplus.state.IslandAction
@@ -74,6 +77,9 @@ class IslandNotificationListener : NotificationListenerService() {
     private val activeCallKeys = mutableSetOf<String>()
 
     override fun onListenerConnected() {
+        // Arranque limpio de las cachés de imagen: entre reconnects puede haber apps actualizadas.
+        AppIcons.clearAll()
+        NotificationArt.clearAll()
         super.onListenerConnected()
         isConnected = true
         IslandPreferences.load(this)
@@ -106,6 +112,7 @@ class IslandNotificationListener : NotificationListenerService() {
         if (wasMic || wasCall) {
             syncMicPrivacyIndicator()
         }
+        NotificationArt.forget(sbn.key)
         IslandStateHolder.clearActivity(notificationKey = sbn.key, packageName = sbn.packageName)
     }
 
@@ -135,6 +142,12 @@ class IslandNotificationListener : NotificationListenerService() {
             category == Notification.CATEGORY_TRANSPORT
         val isOngoing = notification.flags and Notification.FLAG_ONGOING_EVENT != 0
         val actions = extractActions(notification)
+        // Icono de estado (monocromo) como último recurso si el paquete no se puede resolver, y
+        // icono grande / foto de contacto que sí trae la propia notificación.
+        AppIcons.rememberNotificationIcon(pkg, notificationSmallIcon(notification))
+        val largeIcon = notificationLargeIcon(extras)
+        // Icono grande / foto de contacto: la portada de la actividad, sea cual sea su tipo.
+        NotificationArt.put(sbn.key, largeIcon)
 
         val isCall = category == Notification.CATEGORY_CALL || template.contains("CallStyle")
         val isRecording = isOngoing && isRecordingNotification(pkg, rawTitle, rawText, actions)
@@ -175,6 +188,7 @@ class IslandNotificationListener : NotificationListenerService() {
 
             cfg.enableMediaSession && isMedia -> {
                 val mediaInfo = resolveMediaInfo(mediaToken, rawTitle, rawText, actions)
+                NotificationArt.put(sbn.key, mediaInfo.art ?: largeIcon)
                 if (mediaInfo.title.isBlank() && mediaInfo.subtitle.isBlank()) return
                 IslandStateHolder.showActivity(
                     slot = ActivitySlot(
@@ -276,6 +290,7 @@ class IslandNotificationListener : NotificationListenerService() {
         val title: String,
         val subtitle: String,
         val isPlaying: Boolean,
+        val art: Bitmap? = null,
     )
 
     private fun extractMediaToken(extras: Bundle): MediaSession.Token? = runCatching {
@@ -311,7 +326,13 @@ class IslandNotificationListener : NotificationListenerService() {
                     ?: fallbackTitle
                 val artist = meta?.getString(MediaMetadata.METADATA_KEY_ARTIST)?.takeIf { it.isNotBlank() }
                     ?: fallbackSubtitle
-                ResolvedMedia(title = title, subtitle = artist, isPlaying = isPlaying)
+                ResolvedMedia(
+                    title = title,
+                    subtitle = artist,
+                    isPlaying = isPlaying,
+                    art = meta?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+                        ?: meta?.getBitmap(MediaMetadata.METADATA_KEY_ART),
+                )
             }.getOrNull()
             if (fromController != null) return fromController
         }
@@ -395,6 +416,41 @@ class IslandNotificationListener : NotificationListenerService() {
                     isDestructive = DESTRUCTIVE_ACTION_HINTS.any { lower.contains(it) },
                 )
             }
+
+    /** Icono grande de la notificación: portada de música o foto del contacto, según el caso. */
+    private fun notificationLargeIcon(extras: Bundle): Bitmap? =
+        bitmapExtra(extras, Notification.EXTRA_LARGE_ICON_BIG)
+            ?: bitmapExtra(extras, Notification.EXTRA_LARGE_ICON)
+
+    private fun bitmapExtra(extras: Bundle, key: String): Bitmap? {
+        @Suppress("DEPRECATION")
+        val raw = runCatching { extras.getParcelable(key) }.getOrNull()
+        return when (raw) {
+            is Bitmap -> raw
+            // Algunas apps entregan un Icon en lugar de un Bitmap; se dibuja al tamaño del tile.
+            is android.graphics.drawable.Icon -> runCatching {
+                raw.loadDrawable(this)?.let { drawable ->
+                    val side = AppIcons.TILE_PX
+                    Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).also { target ->
+                        drawable.setBounds(0, 0, side, side)
+                        drawable.draw(android.graphics.Canvas(target))
+                    }
+                }
+            }.getOrNull()
+            else -> null
+        }
+    }
+
+    /** Icono pequeño (de estado) de la notificación, ya rasterizado, como último recurso. */
+    private fun notificationSmallIcon(notification: Notification): Bitmap? = runCatching {
+        val icon = notification.smallIcon ?: return null
+        val drawable = icon.loadDrawable(this) ?: return null
+        val side = AppIcons.TILE_PX
+        Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).also { target ->
+            drawable.setBounds(0, 0, side, side)
+            drawable.draw(android.graphics.Canvas(target))
+        }
+    }.getOrNull()
 
     private fun resolveAppLabel(pkg: String): String = runCatching {
         val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

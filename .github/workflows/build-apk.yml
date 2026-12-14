@@ -143,10 +143,11 @@ jobs:
           run_step "./gradlew clean assembleDebug" ./gradlew --no-daemon clean assembleDebug
           # Las tres clases JVM se ejecutan de verdad. Antes solo se filtraba IslandStateHolderTest
           # y PrivacySignalsTest / UnlockMethodResolverTest se compilaban sin llegar a correr.
-          run_step "./gradlew testDebugUnitTest (estado, privacidad, biometría)" ./gradlew --no-daemon testDebugUnitTest \
+          run_step "./gradlew testDebugUnitTest (estado, privacidad, biometría, iconos)" ./gradlew --no-daemon testDebugUnitTest \
             --tests "com.hyperisland.redminote13proplus.IslandStateHolderTest" \
             --tests "com.hyperisland.redminote13proplus.PrivacySignalsTest" \
-            --tests "com.hyperisland.redminote13proplus.UnlockMethodResolverTest"
+            --tests "com.hyperisland.redminote13proplus.UnlockMethodResolverTest" \
+            --tests "com.hyperisland.redminote13proplus.AppIconsCacheTest"
           run_step "./gradlew lintDebug" ./gradlew --no-daemon lintDebug
           run_soft_step "./gradlew testDebugUnitTest (capturas Roborazzi)" ./gradlew --no-daemon testDebugUnitTest --tests "com.hyperisland.redminote13proplus.screenshot.*"
           run_step "./gradlew clean assembleRelease" ./gradlew --no-daemon clean assembleRelease

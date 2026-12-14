@@ -62,7 +62,17 @@ internal fun IslandCompactSurface(state: IslandState, showPrivacy: Boolean) {
             .padding(horizontal = 15.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IslandIcon(icon = kindIcon(state.primaryKind), tint = accent, size = 15.dp)
+        if (state.primaryKind == LiveActivityKind.NOTIFICATION && state.packageName.isNotBlank()) {
+            AppBadge(
+                packageName = state.packageName,
+                accent = accent,
+                fallback = kindIcon(state.primaryKind),
+                size = 16.dp,
+                shapeRadius = 5.dp,
+            )
+        } else {
+            IslandIcon(icon = kindIcon(state.primaryKind), tint = accent, size = 15.dp)
+        }
         Spacer(Modifier.width(9.dp))
 
         // En carga el protagonista es el porcentaje: no se duplica con el título de la tarjeta.
@@ -155,7 +165,12 @@ private fun MusicExpanded(
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ArtworkTile(size = 52.dp, accent = kindColor(LiveActivityKind.MUSIC))
+            CoverArt(
+                notificationKey = state.notificationKey,
+                accent = kindColor(LiveActivityKind.MUSIC),
+                size = 52.dp,
+                fallback = IslandIcons.MusicNote,
+            )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -252,15 +267,13 @@ private fun CallExpanded(
         modifier = Modifier.fillMaxSize(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(46.dp)
-                .clip(CircleShape)
-                .background(AppleGreen.copy(alpha = 0.18f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            IslandIcon(IslandIcons.CallAnswer, AppleGreen, 20.dp)
-        }
+        CallerAvatar(
+            notificationKey = state.notificationKey,
+            packageName = state.packageName,
+            accent = AppleGreen,
+            fallback = IslandIcons.CallAnswer,
+            size = 46.dp,
+        )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -299,15 +312,13 @@ private fun NavigationExpanded(state: IslandState, showPrivacy: Boolean) {
         modifier = Modifier.fillMaxSize(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(46.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(AppleGreen.copy(alpha = 0.20f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            IslandIcon(IslandIcons.NavigationArrow, AppleGreen, 22.dp)
-        }
+        AppBadge(
+            packageName = state.packageName,
+            accent = AppleGreen,
+            fallback = IslandIcons.NavigationArrow,
+            size = 46.dp,
+            shapeRadius = 15.dp,
+        )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -347,15 +358,13 @@ private fun TimerExpanded(
         modifier = Modifier.fillMaxSize(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(accent.copy(alpha = 0.20f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            IslandIcon(kindIcon(state.primaryKind), accent, 20.dp)
-        }
+        AppBadge(
+            packageName = state.packageName,
+            accent = accent,
+            fallback = kindIcon(state.primaryKind),
+            size = 40.dp,
+            shapeRadius = 20.dp,
+        )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -452,15 +461,13 @@ private fun GenericExpanded(
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(42.dp)
-                    .clip(CircleShape)
-                    .background(kindColor(state.primaryKind).copy(alpha = 0.18f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                IslandIcon(kindIcon(state.primaryKind), kindColor(state.primaryKind), 20.dp)
-            }
+            AppBadge(
+                packageName = state.packageName,
+                accent = kindColor(state.primaryKind),
+                fallback = kindIcon(state.primaryKind),
+                size = 42.dp,
+                shapeRadius = 12.dp,
+            )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -518,7 +525,7 @@ private fun GenericExpanded(
 // ---------------------------------------------------------------------- piezas
 
 @Composable
-private fun IslandIcon(
+internal fun IslandIcon(
     icon: ImageVector,
     tint: Color,
     size: Dp,
@@ -589,23 +596,6 @@ private fun HintLine(text: String) {
  * simula una carátula real: se dibuja un cristal con el acento de la actividad y la nota musical.
  * Cuando el módulo multimedia exponga la imagen real, este tile la mostrará sin cambiar el resto.
  */
-@Composable
-private fun ArtworkTile(size: Dp, accent: Color) {
-    Box(
-        modifier = Modifier
-            .size(size)
-            .clip(RoundedCornerShape(13.dp))
-            .background(
-                Brush.linearGradient(
-                    listOf(accent.copy(alpha = 0.55f), accent.copy(alpha = 0.18f), Color(0xFF1A1A22)),
-                ),
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        IslandIcon(IslandIcons.MusicNote, Color.White.copy(alpha = 0.92f), size * 0.42f)
-    }
-}
-
 // ---------------------------------------------------------------------- utilidades
 
 private fun String.hasAny(vararg needles: String): Boolean {
