@@ -79,6 +79,7 @@ object IslandIcons {
 
     // ------------------------------------------------------------------ telefono
 
+    val CallAnswer: ImageVector = vector {
         stroke(3.2f) {
             moveTo(5.20f, 6.40f)
             lineTo(8.40f, 9.60f)
@@ -91,6 +92,8 @@ object IslandIcons {
             moveTo(15.40f, 19.80f)
             lineTo(19.60f, 15.60f)
         }
+    }
+
     val CallEnd: ImageVector = vector {
         stroke(3.2f) {
             moveTo(20.77f, 11.15f)
@@ -169,88 +172,55 @@ object IslandIcons {
     }
 
     val Timer: ImageVector = vector {
+        stroke(2.4f) {
+            moveTo(19.90f, 13.20f)
+            lineTo(19.70f, 14.96f)
+            lineTo(19.12f, 16.63f)
+            lineTo(18.18f, 18.13f)
+            lineTo(16.93f, 19.38f)
+            lineTo(15.43f, 20.32f)
+            lineTo(13.76f, 20.90f)
+            lineTo(12.00f, 21.10f)
+            lineTo(10.24f, 20.90f)
+            lineTo(8.57f, 20.32f)
+            lineTo(7.07f, 19.38f)
+            lineTo(5.82f, 18.13f)
+            lineTo(4.88f, 16.63f)
+            lineTo(4.30f, 14.96f)
+            lineTo(4.10f, 13.20f)
+            lineTo(4.30f, 11.44f)
+            lineTo(4.88f, 9.77f)
+            lineTo(5.82f, 8.27f)
+            lineTo(7.07f, 7.02f)
+            lineTo(8.57f, 6.08f)
+            lineTo(10.24f, 5.50f)
+            lineTo(12.00f, 5.30f)
+            lineTo(13.76f, 5.50f)
+            lineTo(15.43f, 6.08f)
+            lineTo(16.93f, 7.02f)
+            lineTo(18.18f, 8.27f)
+            lineTo(19.12f, 9.77f)
+            lineTo(19.70f, 11.44f)
+            close()
+        }
         polygon(
             listOf(
-            21.10f to 13.60f,
-            20.87f to 15.62f,
-            20.20f to 17.55f,
-            19.11f to 19.27f,
-            17.67f to 20.71f,
-            15.95f to 21.80f,
-            14.02f to 22.47f,
-            12.00f to 22.70f,
-            9.98f to 22.47f,
-            8.05f to 21.80f,
-            6.33f to 20.71f,
-            4.89f to 19.27f,
-            3.80f to 17.55f,
-            3.13f to 15.62f,
-            2.90f to 13.60f,
-            3.13f to 11.58f,
-            3.80f to 9.65f,
-            4.89f to 7.93f,
-            6.33f to 6.49f,
-            8.05f to 5.40f,
-            9.98f to 4.73f,
-            12.00f to 4.50f,
-            14.02f to 4.73f,
-            15.95f to 5.40f,
-            17.67f to 6.49f,
-            19.11f to 7.93f,
-            20.20f to 9.65f,
-            20.87f to 11.58f,
+                12.85f to 13.20f,
+                12.85f to 8.60f,
+                11.15f to 8.60f,
+                11.15f to 13.20f,
+                12.00f to 14.05f,
+                15.40f to 14.05f,
+                15.40f to 12.35f,
+                12.00f to 12.35f,
             ),
         )
         polygon(
             listOf(
-            19.30f to 13.60f,
-            19.12f to 11.98f,
-            18.58f to 10.43f,
-            17.71f to 9.05f,
-            16.55f to 7.89f,
-            15.17f to 7.02f,
-            13.62f to 6.48f,
-            12.00f to 6.30f,
-            10.38f to 6.48f,
-            8.83f to 7.02f,
-            7.45f to 7.89f,
-            6.29f to 9.05f,
-            5.42f to 10.43f,
-            4.88f to 11.98f,
-            4.70f to 13.60f,
-            4.88f to 15.22f,
-            5.42f to 16.77f,
-            6.29f to 18.15f,
-            7.45f to 19.31f,
-            8.83f to 20.18f,
-            10.38f to 20.72f,
-            12.00f to 20.90f,
-            13.62f to 20.72f,
-            15.17f to 20.18f,
-            16.55f to 19.31f,
-            17.71f to 18.15f,
-            18.58f to 16.77f,
-            19.12f to 15.22f,
-            ),
-        )
-        polygon(
-            listOf(
-            12.85f to 13.60f,
-            12.85f to 8.40f,
-            11.15f to 8.40f,
-            11.15f to 13.60f,
-            12.00f to 14.45f,
-            15.80f to 14.45f,
-            15.80f to 12.75f,
-            12.00f to 12.75f,
-            ),
-        )
-        polygon(
-            listOf(
-            10.40f to 1.40f,
-            13.60f to 1.40f,
-            13.60f to 3.40f,
-            10.40f to 3.40f,
+                10.40f to 1.80f,
+                13.60f to 1.80f,
+                13.60f to 3.90f,
+                10.40f to 3.90f,
             ),
         )
     }
