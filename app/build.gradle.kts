@@ -41,7 +41,7 @@ android {
         targetSdk = 36
         // iOSKK 1.0.2. Numeración manual y explícita: la anterior publicada era la 16, así que esta
         // entra como actualización normal (misma clave de firma). Se sube a mano en cada entrega.
-        versionCode = 17
+        versionCode = 18
         versionName = "1.0.2"
     }
 

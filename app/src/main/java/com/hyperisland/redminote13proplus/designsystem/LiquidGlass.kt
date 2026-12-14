@@ -95,9 +95,9 @@ fun Modifier.liquidGlass(
         // 3 · Aura de la actividad (nace en el borde inferior)
         drawRoundRect(
             brush = Brush.radialGradient(
-                colors = listOf(accent.copy(alpha = 0.11f * tint), Color.Transparent),
+                colors = listOf(accent.copy(alpha = 0.075f * tint), Color.Transparent),
                 center = Offset(w / 2f, h * 1.15f),
-                radius = h * 0.78f,
+                radius = h * 0.72f,
             ),
             size = size,
             cornerRadius = cornerRadius,
